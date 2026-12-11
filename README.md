@@ -17,7 +17,7 @@ This MVP does **not** yet fetch live supplier prices. Supplier APIs, affiliate f
 
 ## Deploy
 
-Cloudflare Pages is intended to build directly from the main branch. The current version is a static HTML MVP (no build step). See docs/cloudflare-deploy.md.
+Cloudflare Pages project: reisvergelijker.pages.dev. Production branch: main. Static HTML, no build step. See docs/cloudflare-deploy.md.
 
 ## Next stages
 
