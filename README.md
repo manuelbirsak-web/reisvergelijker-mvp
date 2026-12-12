@@ -19,6 +19,10 @@ This MVP does **not** yet fetch live supplier prices. Supplier APIs, affiliate f
 
 Cloudflare Pages project: reisvergelijker.pages.dev. Production branch: main. Static HTML, no build step. See docs/cloudflare-deploy.md.
 
+## Reference acceptance case
+
+The first real-world benchmark is documented in [docs/cases/blau-colonia-sant-jordi-2027.md](docs/cases/blau-colonia-sant-jordi-2027.md). It captures the six-person, two-room Sunweb quote and the equivalence rules required to find the cheapest genuinely comparable booking. The captured total is a historical reference, not a live quote.
+
 ## Next stages
 
 1. D1 persistence for search profiles, canonical offers and price evidence.
