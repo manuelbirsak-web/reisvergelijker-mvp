@@ -14,7 +14,7 @@ export async function onRequestPost({ request, env }) {
   let input;
   try { input = await request.json(); } catch { return json({ message: "Ongeldige JSON-invoer." }, 400); }
 
-  const iso = /^\\d{4}-\\d{2}-\\d{2}$/;
+  const iso = /^\d{4}-\d{2}-\d{2}$/;
   const adults = Math.max(1, Math.min(12, Number(input.adults) || 4));
   const children = Math.max(0, Math.min(8, Number(input.children) || 0));
   const startFrom = iso.test(input.startFrom || "") ? input.startFrom : undefined;
