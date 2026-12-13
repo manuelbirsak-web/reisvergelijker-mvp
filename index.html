@@ -146,6 +146,6 @@ document.getElementById('openCompare').addEventListener('click',showCompare);doc
 const filters=[...document.querySelectorAll('.feature-filter')],dest=[...document.querySelectorAll('.destination-filter')],budget=document.getElementById('underBudget');
 function apply(){let n=0;cards.forEach(c=>{const price=Number(c.dataset.price)||Infinity;const okBudget=!budget.checked||price<=8500;const okFeatures=filters.every(f=>!f.checked||(f.value==='kids'?c.dataset.kids==='true':f.value==='water'?c.dataset.water==='true':f.value==='suite'?c.dataset.suite==='true':true));const selectedDest=dest.filter(x=>x.checked).map(x=>x.value);const okDest=!selectedDest.length||selectedDest.includes(c.dataset.destination);const visible=okBudget&&okFeatures&&okDest;c.hidden=!visible;if(visible)n++});document.getElementById('resultsCount').textContent=n+' accommodaties gevonden'}
 [...filters,...dest].forEach(x=>x.addEventListener('change',apply));budget.addEventListener('change',apply);document.getElementById('clearFilters').addEventListener('click',()=>{[...filters,...dest].forEach(x=>x.checked=false);budget.checked=false;apply()});apply();
-document.getElementById('mapViewJump').addEventListener('click',()=>document.getElementById('nearbyMapSection').scrollIntoView({behavior:'smooth'}));
+document.getElementById('mapViewJump').addEventListener('click',()=>document.getElementById('nearbyMapSection').scrollIntoView({behavior:'smooth'}));refresh();
 })();
 </script></body></html>
