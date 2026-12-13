@@ -33,7 +33,7 @@ const D=RAW.map(([n,l,pr,p,six,t,i,note,url],k)=>({id:k+1,n,l,pr,p,six,t,i,note,
 const selected=new Set();let shown=[];
 function linkDate(x){const m=String(x.url||"").match(/[?&]selectedPriceId=(?:\d+%7C|\d+\|)(\d{4}-\d{2}-\d{2})/i);return m?m[1]:null}function sourceDate(x){const m=String(x.t).match(/(\d{1,2})\s+aug\s+(\d{4})/i);return m?m[2]+"-08-"+String(m[1]).padStart(2,"0"):null}function dateComparable(x){const a=sourceDate(x),b=linkDate(x);return !a||!b||a===b}function flightComparable(x){const m=String(x.t).match(/heen\s+(\d{2}):(\d{2}).*?terug\s+(\d{2}):(\d{2})/i);if(!m)return false;const out=Number(m[1])*60+Number(m[2]),back=Number(m[3])*60+Number(m[4]);return out>=360&&out<=780&&back>=510;}function dateWindowComparable(x){const d=sourceDate(x);return !!d&&d>="2027-08-19"&&d<="2027-08-21";}function boardComparable(x){return /half\s*pension|all[ -]?inclusive/i.test(String(x.t));}function price15(x){if(x.p===null||!x.six||!dateComparable(x)||!dateWindowComparable(x)||!flightComparable(x)||!boardComparable(x))return null;const m=String(x.t).match(/(\d+) dagen/);if(!m||Number(m[1])!==15)return null;return {amount:x.p,days:15,exact:true};}function money(v){return new Intl.NumberFormat("nl-NL",{style:"currency",currency:"EUR",maximumFractionDigits:2}).format(v)}function sourceDays(x){const m=String(x.t).match(/(\d+) dagen/);return m?Number(m[1]):null}function budgetComparable(x){return x.p!==null&&x.six&&sourceDays(x)===15&&dateComparable(x)&&dateWindowComparable(x)&&flightComparable(x)&&boardComparable(x)}function label(x){if(x.p===null)return "Geen prijsbedrag in dossier";if(String(x.pr).includes("persoonlijke notitie"))return "Persoonlijke notitie · niet bevestigd";if(!x.six)return "Groepssamenstelling wijkt af";const days=sourceDays(x);if(days!==15)return "Bronprijs · "+(days?days+" dagen":"reisduur onbekend");if(!dateComparable(x)||!dateWindowComparable(x))return "Bronprijs andere vertrekdatum · niet vergelijkbaar";if(!boardComparable(x))return "Verzorging niet bevestigd";if(!flightComparable(x))return "Vluchttijden niet passend / niet bevestigd";return x.p<=8500?"Vergelijkbare bronprijs ≤ € 8.500":"Vergelijkbare bronprijs > € 8.500"}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-let poiLayer=null,hotelMap=null,hotelLayer=null,mapFocusId=null,mapBeforeFocus=null;
+let poiLayer=null,hotelMap=null,hotelLayer=null,mapFocusId=null,mapBeforeFocus=null,poiRequestId=0;
 function setMapStatus(message){const el=document.getElementById("mapStatus");if(el)el.textContent=message;}
 function bindPhotoFallbacks(){
  document.querySelectorAll(".hotelphoto,.popphoto").forEach(img=>{
@@ -71,6 +71,7 @@ function focusHotel(x){
 }
 function clearHotelFocus(){
  if(mapFocusId===null)return;
+ poiRequestId++;
  mapFocusId=null;
  if(poiLayer)poiLayer.clearLayers();
  const results=document.getElementById("mapResults");if(results)results.innerHTML="";
@@ -91,6 +92,7 @@ function updateMapHotelButtons(){
  });
 }
 async function loadNearbyPOI(lat,lon,hotelName){
+ const requestId=++poiRequestId;
  const results=document.getElementById("mapResults");
  if(results)results.innerHTML="";
  setMapStatus("Eetgelegenheden en bezienswaardigheden ophalen rond "+hotelName+"…");
@@ -102,6 +104,7 @@ async function loadNearbyPOI(lat,lon,hotelName){
  for(const endpoint of ["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter"]){
   try{const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:query,signal:AbortSignal.timeout(25000)});if(!response.ok)throw new Error("HTTP "+response.status);data=await response.json();break;}catch(error){}
  }
+ if(requestId!==poiRequestId||mapFocusId===null)return;
  if(!data){setMapStatus("OpenStreetMap is tijdelijk niet bereikbaar. Probeer het later opnieuw.");return;}
  const seen=new Set(),places=[];
  for(const item of data.elements||[]){
