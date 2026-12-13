@@ -92,34 +92,26 @@ function updateMapHotelButtons(){
 async function loadNearbyPOI(lat,lon,hotelName){
  const requestId=++poiRequestId,results=document.getElementById("mapResults");
  if(results)results.innerHTML="";
- setMapStatus("Eetgelegenheden en bezienswaardigheden ophalen uit meerdere kaartbronnen rond "+hotelName+"…");
+ setMapStatus("Eetgelegenheden en bezienswaardigheden ophalen rond "+hotelName+"…");
  if(!hotelMap||!window.L)return;
  if(!poiLayer)poiLayer=L.layerGroup().addTo(hotelMap);
  poiLayer.clearLayers();
  const radius=5000;
  const query='[out:json][timeout:25];('+
- 'nwr(around:'+radius+','+lat+','+lon+')[amenity~"restaurant|cafe|bar|pub|biergarten|fast_food|food_court|ice_cream|marketplace|bakery|food_court"];'+
- 'nwr(around:'+radius+','+lat+','+lon+')[shop~"bakery|supermarket|convenience|greengrocer|butcher|seafood|alcohol|department_store|mall"];'+
- 'nwr(around:'+radius+','+lat+','+lon+')[tourism~"attraction|museum|viewpoint|zoo|aquarium|theme_park|gallery|artwork|picnic_site|hotel"];'+
+ 'nwr(around:'+radius+','+lat+','+lon+')[amenity~"restaurant|cafe|bar|pub|biergarten|fast_food|food_court|ice_cream|marketplace|bakery"];'+
+ 'nwr(around:'+radius+','+lat+','+lon+')[shop~"bakery|supermarket|convenience|greengrocer|butcher|seafood|department_store|mall"];'+
+ 'nwr(around:'+radius+','+lat+','+lon+')[tourism~"attraction|museum|viewpoint|zoo|aquarium|theme_park|gallery|artwork|picnic_site"];'+
  'nwr(around:'+radius+','+lat+','+lon+')[historic~"monument|memorial|castle|ruins|archaeological_site|fort|wayside_shrine"];'+
  'nwr(around:'+radius+','+lat+','+lon+')[natural~"beach|cave|waterfall"];'+
  'nwr(around:'+radius+','+lat+','+lon+')[leisure~"park|water_park|garden|nature_reserve|marina|sports_centre"];'+
  ');out center tags;';
  let data=null;
- const endpoints=["https://overpass.private.coffee/api/interpreter","https://overpass.kumi.systems/api/interpreter","https://overpass-api.de/api/interpreter","https://overpass.nchc.org.tw/api/interpreter"];
- for(const endpoint of endpoints){
-  try{
-   const url=endpoint+"?data="+encodeURIComponent(query);
-   const response=await fetch(url,{method:"GET",headers:{"Accept":"application/json"},signal:AbortSignal.timeout(18000),cache:"no-store"});
-   if(!response.ok)throw new Error("HTTP "+response.status);
-   const candidate=await response.json();
-   if(Array.isArray(candidate.elements)){data=candidate;if(candidate.elements.length)break;}
-  }catch(error){continue;}
+ for(const endpoint of ["https://overpass.private.coffee/api/interpreter","https://overpass.kumi.systems/api/interpreter","https://overpass-api.de/api/interpreter","https://overpass.nchc.org.tw/api/interpreter"]){
+  try{const response=await fetch(endpoint+"?data="+encodeURIComponent(query),{headers:{"Accept":"application/json"},signal:AbortSignal.timeout(18000),cache:"no-store"});if(!response.ok)continue;const candidate=await response.json();if(Array.isArray(candidate.elements)){data=candidate;if(candidate.elements.length)break;}}catch(error){continue;}
  }
  if(requestId!==poiRequestId||mapFocusId===null)return;
- if(!data){setMapStatus("De externe kaartdiensten reageren momenteel niet. Gebruik de directe zoeklinks hieronder om restaurants en bezienswaardigheden rond het hotel te bekijken.");}
  const seen=new Set(),places=[];
- for(const item of (data?.elements||[])){
+ for(const item of (data&&data.elements||[])){
   const tags=item.tags||{},position=item.center||item,name=tags.name||tags["name:en"]||tags["name:es"]||tags["name:nl"];
   if(!name||!Number.isFinite(Number(position.lat))||!Number.isFinite(Number(position.lon)))continue;
   const key=item.type+"/"+item.id;if(seen.has(key))continue;seen.add(key);
@@ -130,18 +122,82 @@ async function loadNearbyPOI(lat,lon,hotelName){
   else if(tags.historic){kind=({monument:"Monument",memorial:"Herdenkingsplek",castle:"Kasteel",ruins:"Ruïne",archaeological_site:"Archeologische plek",fort:"Fort"})[tags.historic]||"Historische plek";colour="#8b6a9c";}
   else if(tags.natural){kind=tags.natural==="beach"?"Strand":"Natuurplek";colour="#2c8990";}
   else if(tags.leisure){kind=({park:"Park",water_park:"Waterpark",garden:"Tuin",nature_reserve:"Natuurgebied",marina:"Jachthaven",sports_centre:"Sport/recreatie"})[tags.leisure]||"Recreatie";colour="#4d875a";}
-  const marker=L.circleMarker([Number(position.lat),Number(position.lon)],{radius:6,color:"#fff",weight:2,fillColor:colour,fillOpacity:1}).bindPopup("<b>"+esc(name)+"</b><br>"+kind+(tags.cuisine?"<br>"+esc(tags.cuisine):""));
-  marker.addTo(poiLayer);
+  L.circleMarker([Number(position.lat),Number(position.lon)],{radius:6,color:"#fff",weight:2,fillColor:colour,fillOpacity:1}).bindPopup("<b>"+esc(name)+"</b><br>"+kind+(tags.cuisine?"<br>"+esc(tags.cuisine):"")).addTo(poiLayer);
   places.push({name,kind,type:item.type,id:item.id,cuisine:tags.cuisine,lat:Number(position.lat),lon:Number(position.lon)});
  }
  places.sort((a,b)=>a.kind.localeCompare(b.kind,"nl")||a.name.localeCompare(b.name,"nl"));
  const visible=places.slice(0,100);
  if(results)results.innerHTML=visible.map(place=>'<div class="map-result" data-lat="'+place.lat+'" data-lon="'+place.lon+'"><b>'+esc(place.name)+'</b><br>'+place.kind+(place.cuisine?' · '+esc(place.cuisine):'')+'<br><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/'+place.type+'/'+place.id+'">Kaartdetails ↗</a></div>').join("");
  const food=places.filter(p=>["Restaurant","Café","Bar","Pub","Biertuin","Fastfood","Eetgelegenheid","IJssalon","Markt","Bakkerij","Supermarkt","Gemakswinkel","Groentewinkel","Slager","Viswinkel","Winkels"].includes(p.kind)).length;
- const sights=places.length-food;
  const q=encodeURIComponent(hotelName+" restaurants attractions");
  const fallback='<div class="map-result"><b>Meer resultaten bekijken</b><br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/'+q+'/@'+lat+','+lon+',14z">Restaurants en bezienswaardigheden in Google Maps ↗</a><br><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat='+lat+'&mlon='+lon+'#map=15/'+lat+'/'+lon">OpenStreetMap in de omgeving ↗</a></div>';
- if(results&&!places.length)results.innerHTML=fallback;
- else if(results)results.insertAdjacentHTML("beforeend",fallback);
- setMapStatus(places.length+" benoemde locaties binnen 5 km: "+food+" eet-/winkelgelegenheden en "+sights+" bezienswaardigheden/recreatie. Gegevens uit OpenStreetMap via meerdere onafhankelijke Overpass-knooppunten; aanvullende zoeklinks beschikbaar.");
-}>
+ if(results&&!places.length)results.innerHTML=fallback;else if(results)results.insertAdjacentHTML("beforeend",fallback);
+ setMapStatus(data?(places.length+" locaties binnen 5 km: "+food+" eet-/winkelgelegenheden en "+(places.length-food)+" bezienswaardigheden/recreatie. Bron: OpenStreetMap; volledigheid verschilt per locatie."):"Kaartgegevens tijdelijk niet beschikbaar. Gebruik de directe zoeklinks voor restaurants en bezienswaardigheden rond dit hotel.");
+}
+function initHotelMap(){
+ if(!window.L||hotelMap)return;
+ hotelMap=L.map("hotelmap",{scrollWheelZoom:true}).setView([35.7,-5.2],4);
+ const satellite=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Tiles © Esri, Maxar, Earthstar Geographics, and the GIS User Community"});
+ const streets=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"});
+ const labels=L.tileLayer("https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,opacity:.9,attribution:"Place labels © Esri"});
+ satellite.addTo(hotelMap);labels.addTo(hotelMap);
+ L.control.layers({"Satelliet":satellite,"Wegenkaart":streets},{"Plaatsnamen":labels},{collapsed:false,position:"topright"}).addTo(hotelMap);
+ hotelLayer=L.layerGroup().addTo(hotelMap);poiLayer=L.layerGroup().addTo(hotelMap);
+ drawHotelMap();setTimeout(()=>hotelMap.invalidateSize(),150);
+}
+function drawHotelMap(){
+ if(!hotelMap||!hotelLayer)return;
+ hotelLayer.clearLayers();
+ const list=mapFocusId===null?shown:shown.filter(x=>x.id===mapFocusId);
+ const bounds=[];let focusedMarker=null;
+ list.forEach(x=>{
+  const coord=COORDS[x.n];if(!coord)return;bounds.push(coord);
+  const known=budgetComparable(x),within=known&&x.p<=8500;
+  const colour=within?"#287b58":known?"#d28a28":"#87939a";
+  const marker=L.circleMarker(coord,{radius:mapFocusId===x.id?12:9,color:"#fff",weight:2,fillColor:colour,fillOpacity:.98}).addTo(hotelLayer);
+  const photo=PHOTOS[x.n]?photoMarkup(x,"pop"):"";
+  const preset=hasSavedPreset(x)?"Open opgeslagen boekingsinstellingen":"Open oorspronkelijke aanbieder";
+  const link=x.url?'<p><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+preset+' ↗</a></p>':"";
+  const price='<div class="popmeta"><b>Historisch dossierbedrag:</b> '+esc(x.pr)+'</div><div class="popmeta"><b>Actuele totaalprijs:</b> niet live bevestigd voor 6 reizigers / 2 kamers.</div>';
+  marker.bindPopup(photo+'<div class="popname">'+esc(x.n)+'</div>'+price+'<div class="popmeta">'+esc(x.l)+'</div><div class="popmeta">'+esc(x.t)+'</div>'+link);
+  marker.on("click",()=>{if(mapFocusId!==x.id)focusHotel(x);else clearHotelFocus();});
+  marker.on("popupopen",bindPhotoFallbacks);
+  if(mapFocusId===x.id)focusedMarker=marker;
+ });
+ if(mapFocusId===null&&bounds.length>1)hotelMap.fitBounds(bounds,{padding:[24,24],maxZoom:7});
+ else if(mapFocusId===null&&bounds.length===1)hotelMap.setView(bounds[0],12);
+ if(focusedMarker)setTimeout(()=>focusedMarker.openPopup(),120);
+ bindPhotoFallbacks();
+}
+document.addEventListener("click",event=>{
+ const mapButton=event.target.closest(".maphotel");
+ if(mapButton){
+  const card=mapButton.closest(".card"),id=card?Number(card.dataset.id):0,hotel=D.find(x=>x.id===id);
+  if(mapFocusId===id)clearHotelFocus();else if(hotel){focusHotel(hotel);document.getElementById("hotelmap").scrollIntoView({behavior:"smooth",block:"center"});}
+  return;
+ }
+ if(event.target.closest("#clearMapFocus")){clearHotelFocus();return;}
+ const poi=event.target.closest(".map-result");
+ if(poi&&hotelMap)hotelMap.setView([Number(poi.dataset.lat),Number(poi.dataset.lon)],17,{animate:true});
+});
+
+function renderHotelCards(){
+ document.getElementById("grid").innerHTML=shown.map(x=>{
+  const historyTitle=x.p===null?"Geen historisch totaalbedrag in dossier":String(x.pr).includes("persoonlijke notitie")?"Persoonlijke dossiernotitie":x.six?"Laatste vastgelegde screenshotprijs":"Bedrag uit bron — groepssamenstelling wijkt af";
+  const historic='<div class="historyprice"><div class="pricecaption">'+historyTitle+'</div><div class="price">'+esc(x.pr)+'</div><small>Historisch dossierbedrag; geen actuele boekingsprijs.</small></div>';
+  const live='';
+  const source=x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+(hasSavedPreset(x)?"Open opgeslagen boekingsinstellingen ↗":"Open oorspronkelijke aanbieder ↗")+'</a>':'<span class="status">Geen oorspronkelijke boekingslink</span>';
+  return '<article class="card" data-id="'+x.id+'">'+(PHOTOS[x.n]?photoMarkup(x):'<div class="hotelphoto photo-fallback">'+esc(x.n)+'</div>')+'<div class="cardtop"><span class="num">DOSSIER '+String(x.id).padStart(2,"0")+' / '+D.length+'</span><span class="status">'+label(x)+'</span></div><h2>'+esc(x.n)+'</h2><p class="place">'+esc(x.l)+'</p>'+historic+live+'<p class="trip">'+esc(x.t)+'</p>'+(x.i?'<div class="info">'+esc(x.i)+'</div>':'')+'<div class="buttons"><button class="primary choose">'+(selected.has(x.id)?"✓ Geselecteerd":"+ Vergelijk")+'</button><button class="more">Bronnotities</button><button class="maphotel">Toon op kaart</button>'+source+'</div><div class="details">'+esc(x.note)+'</div></article>';
+ }).join("");
+ bindPhotoFallbacks();updateMapHotelButtons();
+}
+function render(){const q=document.getElementById("q").value.toLowerCase(),d=document.getElementById("dest").value,sort=document.getElementById("sort").value;
+shown=D.filter(x=>{const blob=(x.n+" "+x.l+" "+x.i+" "+x.t+" "+x.note).toLowerCase();if(q&&!blob.includes(q))return false;if(d==="Spanje"&&x.l.includes("Griekenland"))return false;if(d==="Griekenland"&&!x.l.includes("Griekenland"))return false;return true});
+if(sort==="price")shown.sort((a,b)=>(a.p??Infinity)-(b.p??Infinity));else if(sort==="name")shown.sort((a,b)=>a.n.localeCompare(b.n));else if(sort==="source")shown.sort((a,b)=>a.id-b.id);else shown.sort((a,b)=>(Number(budgetComparable(b)&&b.p<=8500)-Number(budgetComparable(a)&&a.p<=8500))||((a.p??Infinity)-(b.p??Infinity))||a.id-b.id);
+document.getElementById("count").textContent=shown.length+" van "+D.length+" hotels weergegeven";document.getElementById("qualified").textContent=D.filter(x=>budgetComparable(x)&&x.p<=8500).length+" historische screenshotprijzen binnen budget*";
+renderHotelCards();
+if(mapFocusId!==null&&!shown.some(x=>x.id===mapFocusId))clearHotelFocus();if(hotelMap)drawHotelMap();
+document.querySelectorAll(".choose").forEach(b=>b.onclick=()=>{const id=Number(b.closest(".card").dataset.id);selected.has(id)?selected.delete(id):selected.add(id);document.getElementById("compare").textContent="Vergelijk ("+selected.size+")";document.getElementById("chosen").textContent=selected.size?selected.size+" hotel(s) geselecteerd.":"Selecteer hotels om naast elkaar te vergelijken.";b.textContent=selected.has(id)?"✓ Geselecteerd":"+ Vergelijk"});document.querySelectorAll(".more").forEach(b=>b.onclick=()=>{const z=b.closest(".card")?.querySelector(".details");if(!z)return;z.classList.toggle("open");b.textContent=z.classList.contains("open")?"Notities sluiten":"Bronnotities"})}
+['q','sort','dest'].forEach(id=>document.getElementById(id).addEventListener(id==="q"?"input":"change",render));
+document.getElementById("compare").onclick=()=>{const ids=selected.size?[...selected]:shown.slice(0,4).map(x=>x.id),items=D.filter(x=>ids.includes(x.id));if(!items.length)return;const fields=[["Actuele totaalprijs",x=>"Niet live bevestigd voor 6 reizigers / 2 kamers"],["Historisch dossierbedrag",x=>x.pr],["Historische prijs 15 dagen",x=>price15(x)?money(price15(x).amount):"Niet betrouwbaar vast te stellen voor 6 reizigers"],["Status",label],["Locatie",x=>x.l],["Reisgegevens",x=>x.t],["Faciliteiten",x=>x.i||"Niet apart vermeld"],["Aandachtspunten",x=>x.note]];document.getElementById("table").innerHTML="<table><tr><th>Kenmerk</th>"+items.map(x=>"<th>"+esc(x.n)+"</th>").join("")+"</tr>"+fields.map(([n,f])=>"<tr><th>"+n+"</th>"+items.map(x=>"<td>"+esc(f(x))+"</td>").join("")+"</tr>").join("")+"</table>";document.getElementById("modal").classList.add("open")};document.getElementById("close").onclick=()=>document.getElementById("modal").classList.remove("open");document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")e.currentTarget.classList.remove("open")};render();function loadLeaflet(urls,index=0){if(window.L){initHotelMap();return;}if(index>=urls.length){document.getElementById('mapStatus').textContent='De interactieve kaart kon niet worden geladen. Controleer de internetverbinding of contentblocker; de hotelkaarten en bronlinks blijven beschikbaar.';return;}const script=document.createElement('script');script.src=urls[index];script.async=true;script.onload=()=>{if(window.L)initHotelMap();else loadLeaflet(urls,index+1);};script.onerror=()=>loadLeaflet(urls,index+1);document.head.appendChild(script);}loadLeaflet(['https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js','https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js','https://unpkg.com/leaflet@1.9.4/dist/leaflet.js']);
+</script></body></html>
