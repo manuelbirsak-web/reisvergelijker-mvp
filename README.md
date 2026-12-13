@@ -28,6 +28,18 @@ The first real-world benchmark is documented in [docs/cases/blau-colonia-sant-jo
 
 See [docs/live-search.md](docs/live-search.md) for provider access, Cloudflare secret setup, search scope and match limitations. The adapter uses Kompare Search API v1 and its seller-side revalidation endpoint. A publisher account and enabled Search API key are required; the public MCP endpoint is not used as a substitute for a website integration.
 
+## Family holiday comparison experience
+
+The `feature/family-holiday-comparison` branch adds:
+- A compact five-hotel shortlist for the six-person Spain 2027 reference group.
+- Historical dossier prices and remaining-budget indicators, clearly labelled as non-live.
+- Sorting by price, hotel name and remaining budget.
+- One-click hotel selection that searches the location on an interactive Leaflet / OpenStreetMap map.
+- Nearby points of interest from OpenStreetMap Overpass, with category filters for restaurants, shops, supermarkets, beaches, promenades and attractions.
+- A selected-location pin and map status/fallback messaging.
+
+The shortlist is a decision-support layer, not a live availability ranking. Distances and opening hours are not inferred. Map POIs depend on OpenStreetMap coverage. The map uses public OpenStreetMap tiles, Nominatim geocoding and Overpass endpoints; availability/rate limits are external dependencies.
+
 ## Next stages
 
 1. Configure and verify the Kompare publisher API secret.
