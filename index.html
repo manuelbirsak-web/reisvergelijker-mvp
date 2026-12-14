@@ -168,6 +168,57 @@ function label(x){
  if(!airportComparable(x))return "Vertrekluchthaven buiten voorkeur / niet vermeld";
  return x.p<=8500?"Screenshotprijs · 6 reizigers / 15 dagen · binnen budget":"Screenshotprijs · 6 reizigers / 15 dagen · boven budget";
 }
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function bindPhotoFallbacks(){
+ document.querySelectorAll(".hotelphoto").forEach(img=>{
+  if(img.dataset.fallbackBound)return;
+  img.dataset.fallbackBound="1";
+  img.addEventListener("error",function(){
+   let fallbacks=[];try{fallbacks=JSON.parse(this.dataset.fallbacks||"[]");}catch(e){}
+   const next=Number(this.dataset.fallbackIndex||0);
+   if(next<fallbacks.length){this.dataset.fallbackIndex=String(next+1);this.src=fallbacks[next];return;}
+   const replacement=document.createElement("div");
+   replacement.className="hotelphoto photo-fallback";
+   replacement.textContent=this.dataset.hotel||this.alt||"Hotelafbeelding niet beschikbaar";
+   this.replaceWith(replacement);
+  },{once:true});
+ });
+}
+function photoMarkup(x){
+ const fallbacks=PHOTO_BACKUPS[x.n]||[];
+ return '<img class="hotelphoto" loading="lazy" src="'+esc(PHOTOS[x.n]||"")+'" data-fallbacks="'+esc(JSON.stringify(fallbacks))+'" data-hotel="'+esc(x.n)+'" alt="Hoofdfoto van '+esc(x.n)+'">';
+}
+function satelliteMarkup(x){
+ const c=COORDS[x.n];
+ const searchUrl="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(x.n+" "+x.l);
+ if(!c){
+  return '<div class="satellite-location satellite-missing">Exacte hotelcoördinaat nog niet bevestigd. <a href="'+searchUrl+'" target="_blank" rel="noopener">Zoek hotel op Google Maps ↗</a></div>';
+ }
+ const lat=Number(c[0]),lon=Number(c[1]);
+ if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180){
+  return '<div class="satellite-location satellite-missing">Coördinaat ongeldig. <a href="'+searchUrl+'" target="_blank" rel="noopener">Zoek hotel op Google Maps ↗</a></div>';
+ }
+ const latSpan=.0048,lonSpan=latSpan*2.05/Math.max(.25,Math.cos(lat*Math.PI/180));
+ const bbox=[lon-lonSpan/2,lat-latSpan/2,lon+lonSpan/2,lat+latSpan/2].map(v=>v.toFixed(6)).join(",");
+ const src="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox="+bbox+"&bboxSR=4326&imageSR=4326&size=1000%2C460&format=jpg&f=image";
+ const maps="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(lat.toFixed(6)+","+lon.toFixed(6))+"&basemap=satellite";
+ return '<div class="satellite-location"><a href="'+maps+'" target="_blank" rel="noopener" aria-label="Open hotellocatie van '+esc(x.n)+' in Google Maps"><img class="satellite-image" loading="lazy" src="'+src+'" alt="Satellietbeeld van '+esc(x.n)+'"><span class="satellite-pin" aria-hidden="true"></span><div class="satellite-caption"><strong>Hotelpin op kaart (coördinaat)</strong><span class="open-map">Open grotere kaart</span></div></a></div>';
+}
+function bindSatelliteFallbacks(){
+ document.querySelectorAll(".satellite-image").forEach(img=>{
+  if(img.dataset.fallbackBound)return;
+  img.dataset.fallbackBound="1";
+  img.addEventListener("error",function(){
+   const frame=this.closest(".satellite-location");
+   if(frame)frame.innerHTML='<div class="satellite-missing">Satellietbeeld tijdelijk niet beschikbaar. Open de locatie via de hotelkaart.</div>';
+  },{once:true});
+ });
+}
+function locationFactsMarkup(x){
+ const f=LOCATION_FACTS[x.n]||{};
+ const rows=[["Strand",f.beach],["Afstand tot centrum",f.center],["Luchthaven",f.airport],["Winkels",f.shops],["(Mini)supermarkt",f.supermarket],["Restaurant",f.restaurant],["Ligging",f.setting]];
+ return '<section class="location-facts"><h3>In de buurt</h3><ul>'+rows.map(([label,value])=>'<li><strong>'+esc(label)+':</strong> '+(value?esc(value):'<span class="unknown">Niet vermeld in bron</span>')+'</li>').join("")+'</ul><div class="source-note">'+(f.source?'Bron: '+esc(f.source):'Brongegevens voor ligging nog niet gevonden')+'. Afstanden/kenmerken niet zelf aangevuld.</div></section>';
+}
 function renderHotelCards(){
  document.getElementById("grid").innerHTML=shown.map(x=>{
   const source=x.url?'<a class="booking-link" href="'+esc(x.url)+'" target="_blank" rel="noopener">Klik hier ↗</a>':'<span class="status">Aanbiederslink niet beschikbaar</span>';
