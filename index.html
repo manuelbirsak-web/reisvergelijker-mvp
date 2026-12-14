@@ -79,14 +79,25 @@ function satelliteMarkup(x){
  const bbox=[lon-lonSpan/2,lat-latSpan/2,lon+lonSpan/2,lat+latSpan/2].map(v=>v.toFixed(6)).join(",");
  const src="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox="+bbox+"&bboxSR=4326&imageSR=4326&size=1000%2C460&format=jpg&f=image";
  const maps="https://www.google.com/maps/@"+lat.toFixed(6)+","+lon.toFixed(6)+",17z/data=!3m1!1e3";
- return '<div class="satellite-location"><a href="'+maps+'" target="_blank" rel="noopener" aria-label="Open satellietlocatie van '+esc(x.n)+' in Google Maps"><img loading="lazy" src="'+src+'" alt="Satellietbeeld van de directe omgeving van '+esc(x.n)+'" onerror="this.parentElement.parentElement.innerHTML=\'<div class=\\\'satellite-missing\\\'>Satellietbeeld tijdelijk niet beschikbaar.</div>\'"><span class="satellite-pin" aria-hidden="true"></span></a><div class="satellite-caption"><strong>Locatie in satellietbeeld</strong><span>Open grotere kaart ↗</span></div></div>';
+ return '<div class="satellite-location"><a href="'+maps+'" target="_blank" rel="noopener" aria-label="Open satellietlocatie van '+esc(x.n)+' in Google Maps"><img class="satellite-image" loading="lazy" src="'+src+'" alt="Satellietbeeld van de directe omgeving van '+esc(x.n)+'"><span class="satellite-pin" aria-hidden="true"></span></a><div class="satellite-caption"><strong>Locatie in satellietbeeld</strong><span>Open grotere kaart ↗</span></div></div>';
 }
+function bindSatelliteFallbacks(){
+ document.querySelectorAll(".satellite-image").forEach(img=>{
+  if(img.dataset.fallbackBound)return;
+  img.dataset.fallbackBound="1";
+  img.addEventListener("error",function(){
+   const frame=this.closest(".satellite-location");
+   if(frame)frame.innerHTML='<div class="satellite-missing">Satellietbeeld tijdelijk niet beschikbaar. Open de locatie via de hotelkaart.</div>';
+  },{once:true});
+ });
+}
+
 function renderHotelCards(){
  document.getElementById("grid").innerHTML=shown.map(x=>{
   const source=x.url?'<a class="booking-link" href="'+esc(x.url)+'" target="_blank" rel="noopener">Klik hier ↗</a>':'<span class="status">Aanbiederslink niet beschikbaar</span>';
   return '<article class="card" data-id="'+x.id+'">'+(PHOTOS[x.n]?photoMarkup(x):'<div class="hotelphoto photo-fallback">'+esc(x.n)+'</div>')+'<h2>'+esc(x.n)+'</h2><p class="place">'+esc(x.l)+'</p><p class="trip">'+esc(x.t)+'</p>'+(x.i?'<div class="info">'+esc(x.i)+'</div>':'')+'<div class="buttons">'+source+'</div>'+satelliteMarkup(x)+'</article>';
  }).join("");
- bindPhotoFallbacks();
+ bindPhotoFallbacks();bindSatelliteFallbacks();
 }
 function render(){const q=document.getElementById("q").value.toLowerCase(),d=document.getElementById("dest").value,sort=document.getElementById("sort").value;
 shown=D.filter(x=>{const blob=(x.n+" "+x.l+" "+x.i+" "+x.t+" "+x.note).toLowerCase();if(q&&!blob.includes(q))return false;if(d==="Spanje"&&x.l.includes("Griekenland"))return false;if(d==="Griekenland"&&!x.l.includes("Griekenland"))return false;return true});
