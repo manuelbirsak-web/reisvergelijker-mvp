@@ -21,7 +21,15 @@ export async function onRequest({ request, env }) {
         votes[row.hotel_id][row.choice] = Number(row.amount) || 0;
         votes[row.hotel_id].total += Number(row.amount) || 0;
       }
-      return json({ votes });
+      const voterId = new URL(request.url).searchParams.get("voterId") || "";
+      let myVotes = {};
+      if (voterId && /^[a-zA-Z0-9-]{20,64}$/.test(voterId)) {
+        const mine = await env.VOTES_DB.prepare(
+          "SELECT hotel_id, choice FROM hotel_votes WHERE voter_id = ?"
+        ).bind(voterId).all();
+        for (const row of mine.results || []) myVotes[row.hotel_id] = row.choice;
+      }
+      return json({ votes, myVotes });
     } catch (error) {
       return json({ error: "Stemresultaten konden niet worden geladen." }, 500);
     }
