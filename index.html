@@ -141,6 +141,33 @@ function priceEvidenceMarkup(x){
  const type=e.kind==="screenshot"?"Screenshotbedrag · geen live offerte":e.kind==="personal-note"?"Persoonlijke notitie · geen offerte":e.kind==="price-grid"?"Prijsgrid-indicatie · geen bevestigd totaalbedrag":"Geen prijsbedrag in de gekoppelde broninventaris";
  return '<div class="price-evidence"><strong>'+esc(type)+'</strong><div>Bron: '+esc(e.source)+(e.page?' · hoteldossier p. '+esc(e.page):'')+(e.date?' · '+esc(e.date):'')+'</div>'+(e.files.length?'<div class="source-files">Bewijsbestand: '+esc(e.files.join(" · "))+'</div>':'')+(e.note?'<div>'+esc(e.note)+'</div>':'')+'</div>';
 }
+function linkDate(x){const m=String(x.url||"").match(/[?&]selectedPriceId=(?:\d+%7C|\d+\|)(\d{4}-\d{2}-\d{2})/i);return m?m[1]:null}
+function sourceDate(x){const m=String(x.t||"").match(/(\d{1,2})\s+aug\s+(\d{4})/i);return m?m[2]+"-08-"+String(m[1]).padStart(2,"0"):null}
+function dateComparable(x){const a=sourceDate(x),b=linkDate(x);return !!a&&(!b||a===b)}
+function dateWindowComparable(x){const d=sourceDate(x);return !!d&&d>="2027-08-19"&&d<="2027-08-21"}
+function boardComparable(x){return /half\s*pension|all[ -]?inclusive/i.test(String(x.t||""))}
+function sourceDays(x){const m=String(x.t||"").match(/(\d+)\s+dagen/i);return m?Number(m[1]):null}
+function airportComparable(x){return /\b(Eindhoven|Amsterdam|Düsseldorf|Dusseldorf|Brussel|Brussels)\b/i.test(String(x.t||""))}
+function budgetComparable(x){
+ const e=PRICE_EVIDENCE[x.n];
+ return x.p!==null&&e&&e.kind==="screenshot"&&x.six===true&&sourceDays(x)===15&&dateComparable(x)&&dateWindowComparable(x)&&boardComparable(x)&&airportComparable(x);
+}
+function price15(x){return budgetComparable(x)?{amount:x.p,days:15,exact:true}:null}
+function money(v){return new Intl.NumberFormat("nl-NL",{style:"currency",currency:"EUR",maximumFractionDigits:2}).format(v)}
+function label(x){
+ const e=PRICE_EVIDENCE[x.n]||{kind:"none"};
+ if(e.kind==="personal-note")return "Persoonlijke notitie · geen offerte";
+ if(e.kind==="price-grid")return "Indicatie uit prijsgrid · geen bevestigd totaalbedrag";
+ if(x.p===null)return "Geen prijsbedrag in gekoppelde bron";
+ if(!e||e.kind!=="screenshot")return "Bedrag zonder herleidbaar screenshotbewijs";
+ if(x.six!==true)return "Groepssamenstelling wijkt af";
+ const days=sourceDays(x);
+ if(days!==15)return "Bronprijs · "+(days?days+" dagen":"reisduur onbekend");
+ if(!dateComparable(x)||!dateWindowComparable(x))return "Bronprijs andere vertrekdatum · niet vergelijkbaar";
+ if(!boardComparable(x))return "Verzorging niet bevestigd";
+ if(!airportComparable(x))return "Vertrekluchthaven buiten voorkeur / niet vermeld";
+ return x.p<=8500?"Screenshotprijs · 6 reizigers / 15 dagen · binnen budget":"Screenshotprijs · 6 reizigers / 15 dagen · boven budget";
+}
 function renderHotelCards(){
  document.getElementById("grid").innerHTML=shown.map(x=>{
   const source=x.url?'<a class="booking-link" href="'+esc(x.url)+'" target="_blank" rel="noopener">Klik hier ↗</a>':'<span class="status">Aanbiederslink niet beschikbaar</span>';
