@@ -131,6 +131,7 @@ const PRICE_EVIDENCE={
 "Aparthotel Relaxia Lanzasur Club":{page:23,kind:"screenshot",source:"Sunweb",date:"21-10-2026",files:["PHOTO-2026-10-21-18-19-26.jpg"],note:"Prijs is voor 4 reizigers en 12 dagen, geen totaalprijs voor 6 reizigers."},
 "Gloria Palace San Agustín Thalasso & Hotel":{page:24,kind:"screenshot",source:"Hotel herkend uit boekingsscreenshot; hotelpagina later opgezocht",date:"21-10-2026",files:["PHOTO-2026-10-21-18-29-40.jpg"],note:"Prijs is voor 4 reizigers, 11 dagen en vertrek Amsterdam."}
 };
+const selected=new Set();let shown=[];
 function priceEvidenceSummary(x){
  const e=PRICE_EVIDENCE[x.n]||{kind:"none",source:"Aangeleverd dossier",date:null,files:[],note:"Geen bedrag in de gekoppelde broninventaris."};
  const type=e.kind==="screenshot"?"Screenshot / boekingsoverzicht":e.kind==="personal-note"?"Persoonlijke notitie":e.kind==="price-grid"?"Prijsgrid-indicatie":"Geen bedrag in bron";
