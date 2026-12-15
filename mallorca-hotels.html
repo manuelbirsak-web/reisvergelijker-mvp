@@ -3,10 +3,126 @@
 <style>
 :root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#20343a;background:#f3f6f2}*{box-sizing:border-box}body{margin:0}.top{background:#173b43;color:white;padding:16px max(18px,calc((100vw - 1240px)/2));display:flex;justify-content:space-between;align-items:center}.brand{font-weight:800;font-size:18px}.brand em{color:#c6dc9a;font-style:normal}.top a{color:#e4eedc;font-size:12px}.wrap{max-width:1240px;margin:auto;padding:22px 18px 70px}.hero,.filters,.hotel{background:white;border:1px solid #e1e8e2;border-radius:15px}.hero{padding:22px;margin-bottom:14px}.eyebrow{font-size:10px;letter-spacing:1.2px;font-weight:800;color:#71877d}.hero h1{font-size:clamp(27px,4vw,39px);margin:8px 0}.hero p{max-width:920px;color:#63736f;font-size:13px;line-height:1.6}.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.stats span{background:#eff4ef;border-radius:8px;padding:8px 10px;font-size:11px;color:#476153}.notice{background:#f8f4e9;border:1px solid #eee4cc;color:#75633c;border-radius:9px;padding:11px 13px;font-size:11px;line-height:1.55;margin-top:12px}.filters{padding:14px;margin-bottom:12px}.row{display:flex;gap:8px;flex-wrap:wrap}.row input,.row select{border:1px solid #dce5df;border-radius:9px;background:#fff;padding:11px;font-size:12px}.row input{flex:1;min-width:220px}.checks{display:flex;gap:12px;flex-wrap:wrap;margin-top:11px}.checks label{font-size:11px;color:#53675d}.checks input{accent-color:#315c4d}.count{font-size:11px;color:#6d7d76;margin:13px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.hotel{padding:15px;min-width:0}.hotel h2{font-size:17px;margin:6px 0 3px}.place{font-size:11px;color:#718078}.meta{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.pill{font-size:10px;border-radius:20px;padding:5px 8px;background:#eef3ef;color:#466151}.facility{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}.f{border:1px solid #e7ece8;border-radius:8px;padding:8px;font-size:10px;color:#5d6e65}.f b{display:block;color:#304c40;font-size:11px;margin-bottom:3px}.yes{color:#26734c}.no{color:#9a4c42}.unknown{color:#8a713d}.pricebox{background:#f4f7f1;border:1px solid #e1e9dd;border-radius:9px;padding:9px 10px;margin:9px 0;color:#315444}.pricebox b{display:block;font-size:12px}.pricebox span{display:block;font-size:9px;color:#758078;margin-top:4px;line-height:1.45}.providers{font-size:10px;line-height:1.5;color:#596c62;margin:9px 0}.providers b{color:#344e42}.desc{font-size:11px;line-height:1.5;color:#66766f;margin:8px 0}.links{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.links a{font-size:10px;text-decoration:none;border:1px solid #d9e3dc;color:#2d5042;border-radius:8px;padding:7px 9px}.links a.primary{background:#1d4b43;color:white}.map-panel{background:white;border:1px solid #e1e8e2;border-radius:15px;padding:15px;margin:0 0 14px}.map-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.map-head h2{font-size:18px;margin:0}.map-head p{font-size:11px;color:#718078;margin:5px 0}.map-full{font-size:11px;text-decoration:none;background:#1d4b43;color:white;padding:9px 12px;border-radius:8px}.legend{display:flex;gap:13px;flex-wrap:wrap;margin:10px 0;font-size:10px;color:#52655b}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;border:1px solid #fff;box-shadow:0 0 0 1px #999;vertical-align:-1px}.budget{background:#239b62}.mid{background:#e5b72e}.upper{background:#ed852b}.luxury{background:#c94747}#hotel-map{height:390px;border-radius:10px;overflow:hidden;background:#e8eee8}.map-note{display:block;color:#7a8780;font-size:9px;margin-top:8px}.leaflet-popup-content{font:12px Inter,Arial,sans-serif}.map-popup b{display:block;margin-bottom:4px}.map-popup a{display:inline-block;margin-top:7px;color:#1d5945;font-weight:700}@media(max-width:720px){#hotel-map{height:330px}}.foot{font-size:10px;color:#829089;line-height:1.6;margin-top:18px}@media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding:17px}.facility{grid-template-columns:1fr 1fr}}@media(max-width:390px){.row input{min-width:100%}}
 
-.hotel-photo{display:block;width:calc(100% + 30px);height:190px;object-fit:cover;margin:-15px -15px 13px;border-radius:15px 15px 0 0;background:#e8eee8}.hotelphoto-fallback{display:flex;align-items:center;justify-content:center;text-align:center;width:calc(100% + 30px);height:190px;margin:-15px -15px 13px;background:linear-gradient(135deg,#dce8df,#edf1e9);color:#365548;font-size:12px;font-weight:700;border-radius:15px 15px 0 0}.availability{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}.availability-item{border:1px solid #e3eae4;border-radius:9px;padding:9px;background:#fbfcfa;font-size:10px;color:#62736a}.availability-item b{display:block;color:#304c40;font-size:11px;margin-bottom:5px}.availability-item strong{display:inline-block;font-size:11px;border-radius:6px;padding:4px 7px}.availability-item .yes{background:#e8f4eb;color:#216b41}.availability-item .no{background:#fbeceb;color:#9a4037}.package-list{font-size:10px;line-height:1.55;color:#596c62;margin:10px 0}.package-list b{color:#344e42}.provider-link{font-size:10px;color:#2d5042;text-decoration:underline;text-underline-offset:2px}.availability-note{font-size:9px;color:#748179;margin-top:8px;line-height:1.45}@media(max-width:390px){.availability{grid-template-columns:1fr}}.provider-unlinked{font-size:10px;color:#596c62}.provider-sep{color:#aab5ad;padding:0 2px}.package-list{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.package-list b{flex-basis:100%}.package-list .provider-link{font-weight:650}.pricebox .budget-state{display:inline!important;font-size:10px;padding:2px 5px;border-radius:4px}.price-quote-links{margin-top:7px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.price-quote-links a{font-size:10px;color:#245b4a;font-weight:700;text-decoration:underline;text-underline-offset:2px}</style></head><body>
+.hotel-photo{display:block;width:calc(100% + 30px);height:190px;object-fit:cover;margin:-15px -15px 13px;border-radius:15px 15px 0 0;background:#e8eee8}.hotelphoto-fallback{display:flex;align-items:center;justify-content:center;text-align:center;width:calc(100% + 30px);height:190px;margin:-15px -15px 13px;background:linear-gradient(135deg,#dce8df,#edf1e9);color:#365548;font-size:12px;font-weight:700;border-radius:15px 15px 0 0}.availability{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}.availability-item{border:1px solid #e3eae4;border-radius:9px;padding:9px;background:#fbfcfa;font-size:10px;color:#62736a}.availability-item b{display:block;color:#304c40;font-size:11px;margin-bottom:5px}.availability-item strong{display:inline-block;font-size:11px;border-radius:6px;padding:4px 7px}.availability-item .yes{background:#e8f4eb;color:#216b41}.availability-item .no{background:#fbeceb;color:#9a4037}.package-list{font-size:10px;line-height:1.55;color:#596c62;margin:10px 0}.package-list b{color:#344e42}.provider-link{font-size:10px;color:#2d5042;text-decoration:underline;text-underline-offset:2px}.availability-note{font-size:9px;color:#748179;margin-top:8px;line-height:1.45}@media(max-width:390px){.availability{grid-template-columns:1fr}}.provider-unlinked{font-size:10px;color:#596c62}.provider-sep{color:#aab5ad;padding:0 2px}.package-list{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.package-list b{flex-basis:100%}.package-list .provider-link{font-weight:650}.pricebox .budget-state{display:inline!important;font-size:10px;padding:2px 5px;border-radius:4px}.price-quote-links{margin-top:7px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.price-quote-links a{font-size:10px;color:#245b4a;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+/* Refined decision-first interface */
+:root{--ink:#1d3031;--pine:#17483f;--pine-deep:#123a35;--muted:#718079;--line:#e1e8e1;--canvas:#f3f5f0;--soft:#f6f8f4;--accent:#dce9cf;--gold:#e7c56e}
+body{background:var(--canvas);color:var(--ink)}
+.top{background:var(--pine-deep);padding:14px max(18px,calc((100vw - 1280px)/2));min-height:58px}
+.brand{font-size:17px;letter-spacing:-.3px}.top a{font-size:12px;text-decoration:none}
+.wrap{max-width:1280px;padding:22px 18px 64px}
+.hero,.filters,.hotel,.map-panel{border-color:var(--line);border-radius:18px;box-shadow:0 6px 24px rgba(28,55,43,.035)}
+.hero{padding:24px;margin-bottom:14px}
+.hero-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.hero h1{font-size:clamp(27px,4vw,38px);letter-spacing:-1.1px;line-height:1.08;margin:7px 0}
+.hero p{font-size:13px;line-height:1.5;margin:8px 0;color:#62736b;max-width:680px}
+.hero-count{flex:0 0 auto;background:var(--pine);color:#fff;border-radius:12px;padding:10px 13px;font-size:12px;font-weight:800}
+.trip-strip{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:16px}
+.trip-strip strong,.trip-strip span{font-size:11px;padding:8px 10px;border-radius:8px}
+.trip-strip strong{background:#e8efe5;color:#244a3b}
+.trip-strip span{background:#f5f7f3;color:#52655b;border:1px solid #e8ede7}
+.stats{gap:7px;margin-top:12px}
+.stats span{font-size:10px;padding:6px 9px;background:#f8faf7;color:#627269;border:1px solid #edf1ec}
+.hero-note{font-size:10px!important;color:#829087!important;margin-top:10px!important}
+.map-panel{padding:16px;margin-bottom:14px}
+.map-head h2{font-size:16px;letter-spacing:-.3px}.map-head p{font-size:10px}
+.map-full{background:var(--pine);border-radius:9px;font-weight:700}
+#hotel-map{height:280px;border-radius:12px}
+.legend{font-size:9px}
+.filters{padding:13px;margin-bottom:10px}
+.row{gap:8px}.row input,.row select{font-size:12px;border-radius:10px;padding:12px;border-color:#dbe4dc}
+.row input{min-width:180px}.row select{color:#344e43}
+.advanced-filters{margin-top:11px;border-top:1px solid #edf1ec;padding-top:9px}
+.advanced-filters summary,.method-disclosure summary,.hotel-details summary,.price-details summary{cursor:pointer;list-style:none;font-size:11px;font-weight:750;color:#315647}
+.advanced-filters summary::-webkit-details-marker,.method-disclosure summary::-webkit-details-marker,.hotel-details summary::-webkit-details-marker,.price-details summary::-webkit-details-marker{display:none}
+.advanced-filters summary:after,.method-disclosure summary:after,.hotel-details summary:after,.price-details summary:after{content:"＋";float:right;color:#718079}
+.advanced-filters[open] summary:after,.method-disclosure[open] summary:after,.hotel-details[open] summary:after,.price-details[open] summary:after{content:"−"}
+.checks{margin-top:10px;gap:10px 16px}
+.checks label{font-size:10px}
+.count{font-size:11px;font-weight:750;color:#566b60;margin:13px 2px 9px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.hotel{padding:0;overflow:hidden;background:#fff;min-width:0}
+.hotel-photo{width:100%;height:174px;margin:0;border-radius:0;object-fit:cover;background:#e8eee8}
+.hotelphoto-fallback{width:100%;height:104px;margin:0;border-radius:0;background:linear-gradient(125deg,#d9e5db,#edf1e9 55%,#d1dfd5);color:#315447;font-size:11px;letter-spacing:.2px}
+.hotelphoto-fallback:before{content:"";display:block;width:25px;height:25px;margin:0 auto 7px;border-radius:8px;background:rgba(255,255,255,.62);box-shadow:inset 0 0 0 1px rgba(49,84,71,.12)}
+.hotel-body{padding:15px 16px 14px}
+.hotel-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.place{font-size:10px;color:#7a8980;font-weight:650;letter-spacing:.2px}
+.hotel h2{font-size:19px;line-height:1.16;letter-spacing:-.45px;margin:4px 0 0}
+.match-score{flex:0 0 auto;background:#eef3ed;color:#365849;border-radius:8px;padding:6px 8px;font-size:10px;font-weight:800}
+.desc{font-size:11px;line-height:1.45;color:#6b7b72;margin:8px 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:30px}
+.pricebox{background:#f5f8f2;border:1px solid #e3ebdf;border-radius:13px;padding:12px 13px;margin:12px 0 10px;color:#234737}
+.price-primary{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.price-title{font-size:10px;color:#63766b;font-weight:700}
+.price-title span{display:block;font-size:9px;font-weight:500;margin-top:3px;color:#829087}
+.price-total{font-size:clamp(20px,3vw,25px);font-weight:850;letter-spacing:-.6px;line-height:1.05;text-align:right;white-space:nowrap}
+.price-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:9px;padding-top:8px;border-top:1px solid #e2e9df}
+.price-meta>span{font-size:10px;color:#697970}
+.pricebox .budget-state{display:inline-block!important;border-radius:6px;padding:4px 7px;font-size:9px;font-weight:800}
+.pricebox .budget-state.yes{background:#e3f2e7;color:#256a43}
+.pricebox .budget-state.no{background:#f9e9e7;color:#97443c}
+.pricebox .budget-state.unknown{background:#f7f0dd;color:#80672d}
+.price-details{border-top:1px solid #e4eae1;margin-top:8px;padding-top:7px}
+.price-details summary{font-size:10px;font-weight:650;color:#68786f}
+.price-evidence{font-size:10px;color:#738078;line-height:1.45;margin-top:7px}
+.price-evidence p{margin:5px 0}
+.price-quote-links{margin-top:7px;display:flex;gap:8px;flex-wrap:wrap}
+.price-quote-links a{font-size:10px}
+.facility-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:10px 0}
+.facility-chip{border:1px solid #e7ece7;background:#fbfcfa;border-radius:8px;padding:7px 5px;text-align:center;min-width:0}
+.facility-chip b{display:block;font-size:9px;color:#66776d;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.facility-chip i{display:block;font-style:normal;font-size:9px;font-weight:850;margin-top:4px}
+.facility-chip .yes{color:#26804d}.facility-chip .no{color:#a64d43}.facility-chip .unknown{color:#96752e}
+.hotel-details{border-top:1px solid #edf1ec;margin-top:10px;padding-top:9px}
+.hotel-details summary{font-size:10px;color:#365b49}
+.hotel-details .detail-body{padding-top:10px}
+.availability{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 8px}
+.availability-item{font-size:9px;padding:6px 8px;border-radius:8px;background:#f7f9f6;border:1px solid #e8eee8}
+.availability-item b{display:inline;color:#63746a;font-size:9px;margin:0 5px 0 0}
+.availability-item strong{font-size:9px;padding:3px 6px}
+.package-list{font-size:10px;line-height:1.6;margin:8px 0}
+.package-list b{font-size:10px}
+.package-list .provider-link,.provider-unlinked{font-size:10px}
+.facility-expanded{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0}
+.facility-expanded .f{font-size:10px;padding:8px}
+.availability-note{font-size:9px;line-height:1.45;color:#849087}
+.hotel-details .links{margin-top:9px}
+.hotel-details .links a{font-size:10px}
+.method-disclosure{margin-top:18px;border-top:1px solid #e2e9e2;padding-top:12px}
+.method-disclosure .foot{font-size:10px;color:#7b8981;margin-top:9px}
+@media(max-width:720px){
+ .wrap{padding:15px 12px 48px}.top{padding:12px 14px}
+ .hero{padding:17px}.hero h1{font-size:28px}
+ .hero-title-row{align-items:center}.hero-count{font-size:10px;padding:8px 9px}
+ .trip-strip{gap:5px;margin-top:12px}.trip-strip strong,.trip-strip span{font-size:9px;padding:7px 8px}
+ .stats{margin-top:9px}.stats span{font-size:9px}
+ .map-panel{padding:12px}.map-head h2{font-size:15px}
+ #hotel-map{height:230px}
+ .grid{grid-template-columns:1fr;gap:12px}
+ .hotel-photo{height:180px}
+ .hotel-body{padding:13px}
+ .hotel h2{font-size:18px}
+ .price-total{font-size:23px}
+}
+@media(max-width:390px){
+ .row input{min-width:100%}.row select{flex:1;min-width:0}
+ .pricebox{padding:11px}
+ .facility-quick{gap:4px}
+ .facility-chip{padding:6px 3px}
+ .facility-chip b,.facility-chip i{font-size:8px}
+}
+
+</style></head><body>
 <header class="top"><div class="brand">Mallorca <em>Hotelgids</em></div><a href="./">Terug naar vakantiedossier</a></header>
-<main class="wrap"><section class="hero"><div class="eyebrow">EILANDBREDE HOTELINVENTARISATIE · GEEN REISDATA</div><h1>Familiehotels op Mallorca vergelijken</h1><p>Een brede inventarisatie van hotels die geheel of gedeeltelijk aansluiten op de familie- en kinderwensen. Niet alleen resorts met een groot waterpark: ook hotels met een kinderbad, splashzone, waterspeeltuin, glijbanen, kinderclub of animatie blijven zichtbaar. De kenmerken zijn afzonderlijk geregistreerd, zodat een kinderbad niet automatisch als waterpark telt.</p><div class="stats"><span id="total">Hotels in catalogus laden…</span><span>Geen vertrekdatum of pakketprijsfilter</span><span>Ook gedeeltelijke matches opgenomen</span><span>Onbekend ≠ nee</span></div><div class="notice"><b>Reisprijsbasis: 20 augustus – 3 september 2027 (14 nachten).</b> Elke hotelkaart toont nu een totaalindicatie voor 6 reizigers: 4 volwassenen + kinderen van 5 en 9 jaar, verdeeld over 2 units (2 volwassenen + 2 kinderen en 2 volwassenen). Vertrek Eindhoven; halfpension of all-inclusive. Bronprijzen en modelramingen zijn afzonderlijk gelabeld. Geen prijs voor 2 personen wordt als groepsprijs getoond. Aanbodcontrole: 15 december 2026; prijzen kunnen wijzigen.</div></section>
-<section class="map-panel"><div class="map-head"><div><h2>Hotels op de kaart</h2><p>Locatie per hotelregio; klik op een stip voor de hotelkaart.</p></div><a class="map-full" href="mallorca-map.html" target="_blank" rel="noopener">Open volledige kaart ↗</a></div><div class="legend"><span><i class="dot budget"></i> Budget · &lt; €150</span><span><i class="dot mid"></i> Midden · €150–€220</span><span><i class="dot upper"></i> Midden-hoog · €220–€320</span><span><i class="dot luxury"></i> Luxe · vanaf €320</span></div><div id="hotel-map"></div><small class="map-note">Stipkleur op basis van het midden van de indicatieve prijsband per kamer per nacht. Posities zijn regiolocaties, niet noodzakelijk de exacte hotelingang.</small></section><section class="filters"><div class="row"><input id="q" type="search" placeholder="Zoek hotel, plaats, aanbieder of faciliteit…"><select id="sort"><option value="name">Hotelnaam A–Z</option><option value="match">Meeste bevestigde kinderfaciliteiten</option><option value="area">Plaats/regio</option><option value="price-low">Laagste richtprijs eerst</option><option value="price-high">Hoogste richtprijs eerst</option></select><select id="provider"><option value="all">Alle Nederlandse pakketaanbieders</option></select></div><div class="checks"><label><input id="pool" type="checkbox"> Kinderzwembad</label><label><input id="splash" type="checkbox"> Waterpark / splash / glijbanen</label><label><input id="animation" type="checkbox"> Animatie</label><label><input id="club" type="checkbox"> Kidsclub</label><label><input id="confirmed" type="checkbox"> Alleen bevestigde kenmerken</label></div></section><div class="count" id="count"></div><section class="grid" id="grid"></section><div class="foot">De kleur van de kaartstip is alleen een indicatieve prijsband per kamer per nacht voor 2 volwassenen; de prijs op de hotelkaart is de groepsraming voor de dossierreis en zes reizigers. De getoonde totaalramingen gelden voor zes reizigers, twee units, 14 nachten, vertrek Eindhoven en halfpension of all-inclusive. Bij enkele hotels zijn twee afzonderlijke pakketprijzen voor exact 20 aug–3 sep 2027 samengevoegd (één aanbod voor 2 volwassenen + 2 kinderen en één voor 2 volwassenen); dit is geen bevestigde groepsboeking. Waar alleen een 2-persoonsprijs is gevonden, is die omgerekend met een factor 2,25–2,70. Zonder hotelofferte is het bestaande hoogseizoens-prijsband per kamer omgerekend met een factor 1,72 (mediaan van 10 vergelijkbare hotelcombinaties met twee pakketprijzen) en een onzekerheidsmarge van ±15%. Dit is een marktmodel, geen hotelofferte. Kompare-prijsregels waren bij controle 15 december 2026 tussen circa 2 en 25 dagen oud en kunnen gewijzigd zijn. Ruimbagage, stoelkeuze, transfers, toeristenbelasting en eventuele kamertoeslagen zijn alleen inbegrepen als de aanbieder dat expliciet vermeldt. Prijzen zijn daarom vergelijkingstotalen, geen gegarandeerde boekingsprijzen.</div></main>
+<main class="wrap"><section class="hero">
+<div class="eyebrow">MALLORCA · FAMILIEHOTELS</div>
+<div class="hero-title-row"><div><h1>Vind het juiste familiehotel.</h1><p>Vergelijk hotels op kinderfaciliteiten, ligging en de verwachte totaalprijs. Ook gedeeltelijke matches blijven zichtbaar.</p></div><span class="hero-count">42 hotels</span></div>
+<div class="trip-strip"><strong>20 aug – 3 sep 2027</strong><span>6 reizigers</span><span>2 kamers</span><span>Eindhoven</span><span>Halfpension / all-inclusive</span></div>
+<div class="stats"><span id="total">Hotels laden…</span><span>Ook gedeeltelijke matches</span><span>Onbekend is niet hetzelfde als nee</span></div>
+<p class="hero-note">Prijsbedragen zijn totaalramingen voor de reisgroep; een raming is geen boekbare offerte.</p>
+</section>
+<section class="map-panel"><div class="map-head"><div><h2>Hotels op de kaart</h2><p>Locatie per hotelregio; klik op een stip voor de hotelkaart.</p></div><a class="map-full" href="mallorca-map.html" target="_blank" rel="noopener">Open volledige kaart ↗</a></div><div class="legend"><span><i class="dot budget"></i> Budget · &lt; €150</span><span><i class="dot mid"></i> Midden · €150–€220</span><span><i class="dot upper"></i> Midden-hoog · €220–€320</span><span><i class="dot luxury"></i> Luxe · vanaf €320</span></div><div id="hotel-map"></div><small class="map-note">Stipkleur op basis van het midden van de indicatieve prijsband per kamer per nacht. Posities zijn regiolocaties, niet noodzakelijk de exacte hotelingang.</small></section><section class="filters"><div class="row"><input id="q" type="search" placeholder="Zoek hotel, plaats, aanbieder of faciliteit…"><select id="sort"><option value="best">Beste combinatie</option><option value="name">Hotelnaam A–Z</option><option value="match">Meeste bevestigde kinderfaciliteiten</option><option value="area">Plaats/regio</option><option value="price-low">Laagste richtprijs eerst</option><option value="price-high">Hoogste richtprijs eerst</option></select><select id="provider"><option value="all">Alle Nederlandse pakketaanbieders</option></select></div><details class="advanced-filters"><summary>Filter op kinderfaciliteiten</summary><div class="checks">
+<label><input id="pool" type="checkbox"> Kinderzwembad</label><label><input id="splash" type="checkbox"> Splash / glijbanen</label><label><input id="animation" type="checkbox"> Animatie</label><label><input id="club" type="checkbox"> Kidsclub</label><label><input id="confirmed" type="checkbox"> Alleen bevestigde kenmerken</label>
+</div></details></section><div class="count" id="count"></div><section class="grid" id="grid"></section><details class="method-disclosure"><summary>Toelichting op prijsramingen en bronnen</summary><div class="foot">De kleur van de kaartstip is alleen een indicatieve prijsband per kamer per nacht voor 2 volwassenen; de prijs op de hotelkaart is de groepsraming voor de dossierreis en zes reizigers. De getoonde totaalramingen gelden voor zes reizigers, twee units, 14 nachten, vertrek Eindhoven en halfpension of all-inclusive. Bij enkele hotels zijn twee afzonderlijke pakketprijzen voor exact 20 aug–3 sep 2027 samengevoegd (één aanbod voor 2 volwassenen + 2 kinderen en één voor 2 volwassenen); dit is geen bevestigde groepsboeking. Waar alleen een 2-persoonsprijs is gevonden, is die omgerekend met een factor 2,25–2,70. Zonder hotelofferte is het bestaande hoogseizoens-prijsband per kamer omgerekend met een factor 1,72 (mediaan van 10 vergelijkbare hotelcombinaties met twee pakketprijzen) en een onzekerheidsmarge van ±15%. Dit is een marktmodel, geen hotelofferte. Kompare-prijsregels waren bij controle 15 december 2026 tussen circa 2 en 25 dagen oud en kunnen gewijzigd zijn. Ruimbagage, stoelkeuze, transfers, toeristenbelasting en eventuele kamertoeslagen zijn alleen inbegrepen als de aanbieder dat expliciet vermeldt. Prijzen zijn daarom vergelijkingstotalen, geen gegarandeerde boekingsprijzen.</div></details></main>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const SRC_K='https://www.kidsvakantiegids.nl/kindervakantie/spanje/mallorca?vacationtype%5B%5D=hotel-resort';
@@ -483,10 +599,12 @@ function estimateText(h){
  const e=PRICE_ESTIMATES[h.n];
  const money=n=>new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
  const lo=Math.round(e.low/6),hi=Math.round(e.high/6);
- const budget=e.high<=8500?'Binnen budget':e.low>8500?'Boven budget':'Rond de budgetgrens';
+ const budget=e.high<=8500?'Binnen budget':e.low>8500?'Boven budget':'Rond budgetgrens';
  const sum=e.low===e.high?money(e.low):money(e.low)+' – '+money(e.high);
- const sourceLinks=(e.familyUrl?'<a target="_blank" rel="noopener" href="'+e.familyUrl+'">Offerte 2+2 ↗</a>':'')+(e.doubleUrl?(e.familyUrl?' · ':'')+'<a target="_blank" rel="noopener" href="'+e.doubleUrl+'">Offerte 2 volwassenen ↗</a>':'');
- return '<div class="pricebox"><b>Geschatte totaalprijs voor 6: '+sum+'</b><span>15 dagen / 14 nachten · 4 volwassenen + kinderen 5 en 9 jaar · 2 units (2+2 en 2 volwassenen) · vertrek Eindhoven · '+e.plan+'.</span><span>Indicatie per persoon: '+money(lo)+(lo===hi?'':' – '+money(hi))+'. Budget € 8.500: <strong class="budget-state '+(budget==='Binnen budget'?'yes':budget==='Boven budget'?'no':'unknown')+'">'+budget+'</strong>.</span><span>'+e.mode+'. '+e.detail+' '+e.checked+'.</span>'+(sourceLinks?'<div class="price-quote-links">'+sourceLinks+'</div>':'')+'</div>';
+ const sourceLinks=(e.familyUrl?'<a target="_blank" rel="noopener" href="'+e.familyUrl+'">Prijsbron 2+2 ↗</a>':'')+(e.doubleUrl?(e.familyUrl?' · ':'')+'<a target="_blank" rel="noopener" href="'+e.doubleUrl+'">Prijsbron 2 volwassenen ↗</a>':'');
+ let detail=String(e.detail||'');
+ if(/geen directe hotelofferte gevonden/i.test(String(e.mode||''))) detail=detail.replace(/^Geen directe hotelofferte gevonden\.?\s*/i,'');
+ return '<div class="pricebox"><div class="price-primary"><div class="price-title">Totaalindicatie voor 6 reizigers<span>2 kamers · 14 nachten · vertrek Eindhoven</span></div><strong class="price-total">'+sum+'</strong></div><div class="price-meta"><span>'+money(lo)+(lo===hi?'':' – '+money(hi))+' per persoon</span><span class="budget-state '+(budget==='Binnen budget'?'yes':budget==='Boven budget'?'no':'unknown')+'">'+budget+'</span></div><details class="price-details"><summary>Prijsbron en berekening</summary><div class="price-evidence"><p><b>'+e.plan+'</b>. '+e.mode+'. '+detail+' '+e.checked+'.</p>'+(sourceLinks?'<div class="price-quote-links">'+sourceLinks+'</div>':'')+'</div></details></div>';
 }
 const CITY={"Playa de Muro":[39.805,3.115],"Cala Bona":[39.615,3.385],"Port d'Alcúdia":[39.839,3.132],"Can Picafort":[39.765,3.151],"Cala Mandia":[39.518,3.334],"Cales de Mallorca":[39.468,3.275],"Sa Coma":[39.578,3.375],"Palmanova":[39.522,2.535],"Font de Sa Cala":[39.685,3.456],"Cala d'Or":[39.375,3.232],"Cala Serena / Cala d'Or":[39.365,3.235],"Playa de Palma":[39.516,2.744],"Calas de Mallorca":[39.468,3.275],"Portopetro":[39.363,3.205],"Peguera":[39.537,2.448],"Illetas / Palma":[39.536,2.593],"Pollença / Alcúdia":[39.879,3.015],"Magaluf":[39.511,2.535],"Can Picafort / Playa de Muro":[39.785,3.133],"Playa de Muro / Alcúdia":[39.805,3.115]};
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -668,22 +786,29 @@ const HOTEL_PHOTOS = {
  "BLUESEA Gran Playa":["https://www.blueseahotels.com/data/webp/buildinghotel-blueseagranplaya116x9-a21a969d17fcb0994bd77ab8067c2c92-918dbe24936b48c6863dad03600ee0b2.webp"]
 };
 function imgAttr(v){return String(v).replace(/&/g,"&amp;").replace(/"/g,"&quot;");}
+function proxyImageUrl(source){
+ try{const u=new URL(source);return 'https://images.weserv.nl/?url='+encodeURIComponent(u.host+u.pathname+u.search)+'&w=1200&h=675&fit=cover&output=webp';}
+ catch(e){return source;}
+}
 function photoMarkup(h){
  const photos=HOTEL_PHOTOS[h.n]||[];
- if(!photos.length)return '<div class="hotelphoto-fallback" role="img" aria-label="Foto van '+h.n+'">Foto van '+h.n+'</div>';
- return '<img class="hotel-photo" loading="lazy" decoding="async" src="'+imgAttr(photos[0])+'" data-fallbacks="'+imgAttr(JSON.stringify(photos.slice(1)))+'" alt="'+h.n+'">';
+ if(!photos.length)return '<div class="hotelphoto-fallback" role="img" aria-label="Geen hotelafbeelding voor '+imgAttr(h.n)+'">Hotelbeeld niet beschikbaar</div>';
+ return '<img class="hotel-photo" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+imgAttr(photos[0])+'" data-original-src="'+imgAttr(photos[0])+'" data-fallbacks="'+imgAttr(JSON.stringify(photos.slice(1)))+'" alt="'+imgAttr(h.n)+'">';
 }
 function bindHotelPhotos(){
  document.querySelectorAll(".hotel-photo").forEach(img=>{
   if(img.dataset.bound)return;
   img.dataset.bound="1";
   img.addEventListener("error",function(){
+   if(this.dataset.proxyAttempt!=="1"){this.dataset.proxyAttempt="1";this.src=proxyImageUrl(this.dataset.originalSrc||this.src);return;}
+   this.dataset.proxyAttempt="0";
    let fallbacks=[];try{fallbacks=JSON.parse(this.dataset.fallbacks||"[]");}catch(e){}
-   if(fallbacks.length){this.dataset.fallbacks=JSON.stringify(fallbacks.slice(1));this.src=fallbacks[0];return;}
-   const fallback=document.createElement("div");fallback.className="hotelphoto-fallback";fallback.textContent="Foto niet beschikbaar";this.replaceWith(fallback);
+   if(fallbacks.length){const next=fallbacks.shift();this.dataset.fallbacks=JSON.stringify(fallbacks);this.dataset.originalSrc=next;this.src=next;return;}
+   const fallback=document.createElement("div");fallback.className="hotelphoto-fallback";fallback.textContent="Hotelbeeld tijdelijk niet bereikbaar";this.replaceWith(fallback);
   });
  });
 }
+
 
 const status=(v)=>v==="Ja"?'yes':v==="Nee"?'no':'unknown';
 const score=h=>[h.pool==="Ja",h.splash==="Ja",h.anim==="Ja",h.club==="Ja"].filter(Boolean).length;
@@ -703,6 +828,7 @@ function render(){
    (!document.getElementById('club').checked||h.club==='Ja')&&
    (!document.getElementById('confirmed').checked||[h.pool,h.splash,h.anim,h.club].some(v=>v==='Ja'));
  });
+ if(sort==='best')a.sort((x,y)=>score(y)-score(x)||(PRICE_ESTIMATES[x.n].low||999999)-(PRICE_ESTIMATES[y.n].low||999999));
  if(sort==='name')a.sort((x,y)=>x.n.localeCompare(y.n,'nl'));
  if(sort==='match')a.sort((x,y)=>score(y)-score(x));
  if(sort==='area')a.sort((x,y)=>x.p.localeCompare(y.p,'nl'));
@@ -715,7 +841,8 @@ function render(){
   const sunwebLabel=sunweb?(SUNWEB_URLS[h.n]?'<a class="provider-link" target="_blank" rel="noopener" href="'+SUNWEB_URLS[h.n]+'">Ja · Sunweb-pagina ↗</a>':'Ja · Sunweb-vermelding'):'Nee';
   const sellersLabel=providerLinks(h,sellers);
   const priceMarkup=estimateText(h);
-  return '<article class="hotel" id="'+slug(h.n)+'">'+photoMarkup(h)+'<div class="place">'+h.p+'</div><h2>'+h.n+'</h2><div class="meta"><span class="pill">'+(h.s==='K'?'Kids Vakantiegids':'Majorque.org')+'</span><span class="pill">'+score(h)+'/4 kenmerken bevestigd</span></div><div class="availability"><div class="availability-item"><b>In Vakantievergelijker</b><strong class="'+(inCompare?'yes':'no')+'">'+(inCompare?'JA':'NEE')+'</strong></div><div class="availability-item"><b>Aangeboden op Sunweb</b><strong class="'+(sunweb?'yes':'no')+'">'+(sunweb?sunwebLabel:'NEE')+'</strong></div></div><div class="package-list"><b>Andere Nederlandse pakketreizen:</b> '+sellersLabel+'</div><div class="desc">'+h.d+'</div>'+priceMarkup+'<div class="facility"><div class="f"><b>Kinderzwembad</b><span class="'+status(h.pool)+'">'+h.pool+'</span></div><div class="f"><b>Waterpark / splash / glijbanen</b><span class="'+status(h.splash)+'">'+h.splash+'</span><br>'+h.water+'</div><div class="f"><b>Animatie</b><span class="'+status(h.anim)+'">'+h.anim+'</span></div><div class="f"><b>Kidsclub</b><span class="'+status(h.club)+'">'+h.club+'</span></div></div><div class="availability-note">Aanbodcontrole: 15-12-2026. “Nee” bij Sunweb betekent dat geen Nederlandse pakketproductpagina is aangetroffen bij deze controle; dit is geen garantie over toekomstige beschikbaarheid.</div><div class="links"><a target="_blank" rel="noopener" href="'+(h.s==='K'?SRC_K:SRC_M)+'">Bron hotelkenmerken ↗</a></div></article>';
+  const chip=(label,value)=>'<span class="facility-chip"><b>'+label+'</b><i class="'+status(value)+'">'+(value==='Ja'?'JA':value==='Nee'?'NEE':'?')+'</i></span>';
+  return '<article class="hotel" id="'+slug(h.n)+'">'+photoMarkup(h)+'<div class="hotel-body"><div class="hotel-title-row"><div><div class="place">'+h.p+'</div><h2>'+h.n+'</h2></div><span class="match-score">'+score(h)+'/4</span></div>'+priceMarkup+'<div class="facility-quick">'+chip('Kinderbad',h.pool)+chip('Splash',h.splash)+chip('Animatie',h.anim)+chip('Kidsclub',h.club)+'</div><p class="desc">'+h.d+'</p><details class="hotel-details"><summary>Hotelgegevens, aanbieders en bronstatus</summary><div class="detail-body"><div class="availability"><div class="availability-item"><b>Vakantievergelijker</b><strong class="'+(inCompare?'yes':'no')+'">'+(inCompare?'JA':'NEE')+'</strong></div><div class="availability-item"><b>Sunweb</b><strong class="'+(sunweb?'yes':'no')+'">'+(sunweb?sunwebLabel:'NEE')+'</strong></div></div><div class="package-list"><b>Andere Nederlandse pakketreizen</b>'+sellersLabel+'</div><div class="facility-expanded"><div class="f"><b>Kinderzwembad</b><span class="'+status(h.pool)+'">'+h.pool+'</span></div><div class="f"><b>Waterpark / splash / glijbanen</b><span class="'+status(h.splash)+'">'+h.splash+'</span><br>'+h.water+'</div><div class="f"><b>Animatie</b><span class="'+status(h.anim)+'">'+h.anim+'</span></div><div class="f"><b>Kidsclub</b><span class="'+status(h.club)+'">'+h.club+'</span></div></div><div class="availability-note">Aanbodcontrole: 15-12-2026. “Nee” betekent dat bij de controle geen Nederlandse productpagina is aangetroffen; dit garandeert niets over toekomstige beschikbaarheid.</div><div class="links"><a target="_blank" rel="noopener" href="'+(h.s==='K'?SRC_K:SRC_M)+'">Bron hotelkenmerken ↗</a></div></div></details></div></article>';
  }).join('');
  bindHotelPhotos();
 }
