@@ -787,7 +787,7 @@ const HOTEL_PHOTOS = {
 };
 function imgAttr(v){return String(v).replace(/&/g,"&amp;").replace(/"/g,"&quot;");}
 function proxyImageUrl(source){
- try{const u=new URL(source);return 'https://images.weserv.nl/?url='+encodeURIComponent(u.host+u.pathname+u.search)+'&w=1200&h=675&fit=cover&output=webp';}
+ try{const u=new URL(source);return 'https://wsrv.nl/?url='+encodeURIComponent(u.host+u.pathname+u.search)+'&w=1200&h=675&fit=cover&output=webp';}
  catch(e){return source;}
 }
 function photoMarkup(h){
