@@ -133,17 +133,57 @@ const NL_PACKAGE_PROVIDERS = {
 };
 
 const PROVIDER_HOTEL_URLS = {
- "Protur Safari Park":{"TUI":"https://www.tui.nl/protur-safari-park-509477326/"},
- "Zafiro Cala Mesquida":{"TUI":"https://www.tui.nl/zafiro-cala-mesquida-509719865/"},
- "Zafiro Palmanova":{"TUI":"https://www.tui.nl/zafiro-palmanova-50938148/"},
- "Aparthotel Viva Sunrise":{"TUI":"https://www.tui.nl/viva-sunrise-50940455/"},
- "Marins Playa":{"TUI":"https://www.tui.nl/marins-playa-509533704/","Corendon":"https://www.corendon.nl/spanje/balearen/mallorca/cala-millor/marins-playa-aparthotel"},
- "SPLASHWORLD Globales Bouganvilla":{"TUI":"https://www.tui.nl/splashworld-globales-bouganvilla-509556034/"},
- "Zafiro Mallorca":{"Corendon":"https://www.corendon.nl/spanje/balearen/mallorca/can-picafort/zafiro-mallorca"},
- "Iberostar Waves Cristina":{"Corendon":"https://www.corendon.nl/spanje/balearen/mallorca/playa-de-palma/iberostar-waves-cristina"},
- "Iberostar Club Cala Barca":{"Corendon":"https://www.corendon.nl/spanje/balearen/mallorca/portopetro/iberostar-waves-club-cala-barca"},
- "Blau Punta Reina Family Resort":{"Corendon":"https://www.corendon.nl/spanje/balearen/mallorca/cala-mandia/blau-punta-reina-family-resort"},
- "FERGUS Club Europa":{"Corendon":"https://www.corendon.nl/spanje/balearen/mallorca/paguera/fergus-club-europa"}
+{
+  "Protur Safari Park": {
+    "TUI": "https://www.tui.nl/protur-safari-park-509477326/"
+  },
+  "Zafiro Cala Mesquida": {
+    "TUI": "https://www.tui.nl/zafiro-cala-mesquida-509719865/"
+  },
+  "Zafiro Palmanova": {
+    "TUI": "https://www.tui.nl/zafiro-palmanova-50938148/"
+  },
+  "Aparthotel Viva Sunrise": {
+    "De Vakantiediscounter": "https://www.vakantiediscounter.nl/spanje/mallorca/alcudia/viva_sunrise"
+  },
+  "Marins Playa": {
+    "TUI": "https://www.tui.nl/marins-playa-509533704/",
+    "Corendon": "https://www.corendon.nl/spanje/balearen/mallorca/cala-millor/marins-playa-aparthotel"
+  },
+  "SPLASHWORLD Globales Bouganvilla": {
+    "TUI": "https://www.tui.nl/splashworld-globales-bouganvilla-509556034/"
+  },
+  "Zafiro Mallorca": {
+    "Corendon": "https://www.corendon.nl/spanje/balearen/mallorca/can-picafort/zafiro-mallorca"
+  },
+  "Iberostar Waves Cristina": {
+    "Corendon": "https://www.corendon.nl/spanje/balearen/mallorca/playa-de-palma/iberostar-waves-cristina"
+  },
+  "Iberostar Club Cala Barca": {
+    "Corendon": "https://www.corendon.nl/spanje/balearen/mallorca/portopetro/iberostar-waves-club-cala-barca"
+  },
+  "Blau Punta Reina Family Resort": {
+    "Corendon": "https://www.corendon.nl/spanje/balearen/mallorca/cala-mandia/blau-punta-reina-family-resort"
+  },
+  "FERGUS Club Europa": {
+    "Corendon": "https://www.corendon.nl/spanje/balearen/mallorca/paguera/fergus-club-europa"
+  },
+  "Iberostar Waves Alcudia Park": {
+    "De Vakantiediscounter": "https://www.vakantiediscounter.nl/spanje/mallorca/playa_de_muro/iberostar_waves_alcudia_park"
+  },
+  "Hotel Palia Maria Eugenia": {
+    "De Vakantiediscounter": "https://www.vakantiediscounter.nl/spanje/balearen/calas_de_mallorca/hotel_club_palia_maria_eugenia"
+  },
+  "HYB Eurocalas / Aparthotel Club Eurocalas": {
+    "De Vakantiediscounter": "https://www.vakantiediscounter.nl/spanje/balearen/calas_de_mallorca/aparthotel_hyb_eurocalas"
+  },
+  "Alua Calas de Mallorca Resort": {
+    "De Vakantiediscounter": "https://www.vakantiediscounter.nl/spanje/balearen/calas_de_mallorca/alua_calas_de_mallorca_resort"
+  },
+  "Sol Katmandu Park & Resort": {
+    "De Vakantiediscounter": "https://www.vakantiediscounter.nl/spanje/mallorca/palmanova/sol_katmandu_park_resort"
+  }
+}
 };
 function providerLinks(h,sellers){
  const urls=PROVIDER_HOTEL_URLS[h.n]||{};
