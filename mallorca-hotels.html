@@ -115,7 +115,7 @@ body{background:var(--canvas);color:var(--ink)}
 <header class="top"><div class="brand">Mallorca <em>Hotelgids</em></div><a href="./">Terug naar vakantiedossier</a></header>
 <main class="wrap"><section class="hero">
 <div class="eyebrow">MALLORCA · FAMILIEHOTELS</div>
-<div class="hero-title-row"><div><h1>Vind het juiste familiehotel.</h1><p>Vergelijk hotels op kinderfaciliteiten, ligging en de verwachte totaalprijs. Ook gedeeltelijke matches blijven zichtbaar.</p></div><span class="hero-count">42 hotels</span></div>
+<div class="hero-title-row"><div><h1>Vind het juiste familiehotel.</h1><p>Vergelijk hotels op kinderfaciliteiten, ligging en de verwachte totaalprijs. Ook gedeeltelijke matches blijven zichtbaar.</p></div><span class="hero-count" id="hero-count">47 hotels</span></div>
 <div class="trip-strip"><strong>20 aug – 3 sep 2027</strong><span>6 reizigers</span><span>2 kamers</span><span>Eindhoven</span><span>Halfpension / all-inclusive</span></div>
 <div class="stats"><span id="total">Hotels laden…</span><span>Ook gedeeltelijke matches</span><span>Onbekend is niet hetzelfde als nee</span></div>
 <p class="hero-note">Prijsbedragen zijn totaalramingen voor de reisgroep; een raming is geen boekbare offerte.</p>
@@ -850,7 +850,7 @@ const status=(v)=>v==="Ja"?'yes':v==="Nee"?'no':'unknown';
 const score=h=>[h.pool==="Ja",h.splash==="Ja",h.anim==="Ja",h.club==="Ja"].filter(Boolean).length;
 const allProviders=[...new Set(Object.values(NL_PACKAGE_PROVIDERS).flat())].sort((a,b)=>a.localeCompare(b,'nl'));
 const provider=document.getElementById('provider');allProviders.forEach(p=>{const o=document.createElement('option');o.value=p;o.textContent=p;provider.appendChild(o)});
-document.getElementById('total').textContent=H.length+' hotelprofielen · dossieraanvullingen inbegrepen';H.forEach(h=>h.price=PRICE_GUIDE[h.n]||'Nog te bepalen');
+document.getElementById('total').textContent=H.length+' hotelprofielen · dossieraanvullingen inbegrepen';document.getElementById('hero-count').textContent=H.length+' hotels';H.forEach(h=>h.price=PRICE_GUIDE[h.n]||'Nog te bepalen');
 function render(){
  const q=document.getElementById('q').value.toLowerCase(),pr=provider.value,sort=document.getElementById('sort').value;
  let a=H.filter(h=>{
@@ -864,11 +864,12 @@ function render(){
    (!document.getElementById('club').checked||h.club==='Ja')&&
    (!document.getElementById('confirmed').checked||[h.pool,h.splash,h.anim,h.club].some(v=>v==='Ja'));
  });
- if(sort==='best')a.sort((x,y)=>score(y)-score(x)||(PRICE_ESTIMATES[x.n].low||999999)-(PRICE_ESTIMATES[y.n].low||999999));
+ const estimatedLow=h=>PRICE_ESTIMATES[h.n]?.low??Infinity;
+ if(sort==='best')a.sort((x,y)=>score(y)-score(x)||estimatedLow(x)-estimatedLow(y));
  if(sort==='name')a.sort((x,y)=>x.n.localeCompare(y.n,'nl'));
  if(sort==='match')a.sort((x,y)=>score(y)-score(x));
  if(sort==='area')a.sort((x,y)=>x.p.localeCompare(y.p,'nl'));
- if(sort==='price-low'||sort==='price-high'){const n=h=>PRICE_ESTIMATES[h.n].low||999999;a.sort((x,y)=>sort==='price-low'?n(x)-n(y):n(y)-n(x));}
+ if(sort==='price-low'||sort==='price-high')a.sort((x,y)=>sort==='price-low'?estimatedLow(x)-estimatedLow(y):estimatedLow(y)-estimatedLow(x));
  document.getElementById('count').textContent=a.length+' van '+H.length+' hotels zichtbaar';
  document.getElementById('grid').innerHTML=a.map(h=>{
   const sellers=NL_PACKAGE_PROVIDERS[h.n]||[];
