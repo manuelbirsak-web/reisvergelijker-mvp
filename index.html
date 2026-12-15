@@ -76,7 +76,7 @@ function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 let poiLayer=null,hotelMap=null,hotelLayer=null,mapFocusId=null,mapBeforeFocus=null,poiRequestId=0;
 function setMapStatus(message){const el=document.getElementById("mapStatus");if(el)el.textContent=message;}
 function proxyImageUrl(source){
- try{const u=new URL(source);return 'https://images.weserv.nl/?url='+encodeURIComponent(u.host+u.pathname+u.search)+'&w=1200&h=675&fit=cover&output=webp';}
+ try{const u=new URL(source);return 'https://wsrv.nl/?url='+encodeURIComponent(u.host+u.pathname+u.search)+'&w=1200&h=675&fit=cover&output=webp';}
  catch(e){return source;}
 }
 function bindPhotoFallbacks(){
