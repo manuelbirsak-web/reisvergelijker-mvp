@@ -3,10 +3,10 @@
 <style>
 :root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#20343a;background:#f3f6f2}*{box-sizing:border-box}body{margin:0}.top{background:#173b43;color:white;padding:16px max(18px,calc((100vw - 1240px)/2));display:flex;justify-content:space-between;align-items:center}.brand{font-weight:800;font-size:18px}.brand em{color:#c6dc9a;font-style:normal}.top a{color:#e4eedc;font-size:12px}.wrap{max-width:1240px;margin:auto;padding:22px 18px 70px}.hero,.filters,.hotel{background:white;border:1px solid #e1e8e2;border-radius:15px}.hero{padding:22px;margin-bottom:14px}.eyebrow{font-size:10px;letter-spacing:1.2px;font-weight:800;color:#71877d}.hero h1{font-size:clamp(27px,4vw,39px);margin:8px 0}.hero p{max-width:920px;color:#63736f;font-size:13px;line-height:1.6}.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.stats span{background:#eff4ef;border-radius:8px;padding:8px 10px;font-size:11px;color:#476153}.notice{background:#f8f4e9;border:1px solid #eee4cc;color:#75633c;border-radius:9px;padding:11px 13px;font-size:11px;line-height:1.55;margin-top:12px}.filters{padding:14px;margin-bottom:12px}.row{display:flex;gap:8px;flex-wrap:wrap}.row input,.row select{border:1px solid #dce5df;border-radius:9px;background:#fff;padding:11px;font-size:12px}.row input{flex:1;min-width:220px}.checks{display:flex;gap:12px;flex-wrap:wrap;margin-top:11px}.checks label{font-size:11px;color:#53675d}.checks input{accent-color:#315c4d}.count{font-size:11px;color:#6d7d76;margin:13px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.hotel{padding:15px;min-width:0}.hotel h2{font-size:17px;margin:6px 0 3px}.place{font-size:11px;color:#718078}.meta{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.pill{font-size:10px;border-radius:20px;padding:5px 8px;background:#eef3ef;color:#466151}.facility{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}.f{border:1px solid #e7ece8;border-radius:8px;padding:8px;font-size:10px;color:#5d6e65}.f b{display:block;color:#304c40;font-size:11px;margin-bottom:3px}.yes{color:#26734c}.no{color:#9a4c42}.unknown{color:#8a713d}.pricebox{background:#f4f7f1;border:1px solid #e1e9dd;border-radius:9px;padding:9px 10px;margin:9px 0;color:#315444}.pricebox b{display:block;font-size:12px}.pricebox span{display:block;font-size:9px;color:#758078;margin-top:4px;line-height:1.45}.providers{font-size:10px;line-height:1.5;color:#596c62;margin:9px 0}.providers b{color:#344e42}.desc{font-size:11px;line-height:1.5;color:#66766f;margin:8px 0}.links{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.links a{font-size:10px;text-decoration:none;border:1px solid #d9e3dc;color:#2d5042;border-radius:8px;padding:7px 9px}.links a.primary{background:#1d4b43;color:white}.map-panel{background:white;border:1px solid #e1e8e2;border-radius:15px;padding:15px;margin:0 0 14px}.map-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.map-head h2{font-size:18px;margin:0}.map-head p{font-size:11px;color:#718078;margin:5px 0}.map-full{font-size:11px;text-decoration:none;background:#1d4b43;color:white;padding:9px 12px;border-radius:8px}.legend{display:flex;gap:13px;flex-wrap:wrap;margin:10px 0;font-size:10px;color:#52655b}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;border:1px solid #fff;box-shadow:0 0 0 1px #999;vertical-align:-1px}.budget{background:#239b62}.mid{background:#e5b72e}.upper{background:#ed852b}.luxury{background:#c94747}#hotel-map{height:390px;border-radius:10px;overflow:hidden;background:#e8eee8}.map-note{display:block;color:#7a8780;font-size:9px;margin-top:8px}.leaflet-popup-content{font:12px Inter,Arial,sans-serif}.map-popup b{display:block;margin-bottom:4px}.map-popup a{display:inline-block;margin-top:7px;color:#1d5945;font-weight:700}@media(max-width:720px){#hotel-map{height:330px}}.foot{font-size:10px;color:#829089;line-height:1.6;margin-top:18px}@media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding:17px}.facility{grid-template-columns:1fr 1fr}}@media(max-width:390px){.row input{min-width:100%}}
 
-.hotel-photo{display:block;width:calc(100% + 30px);height:190px;object-fit:cover;margin:-15px -15px 13px;border-radius:15px 15px 0 0;background:#e8eee8}.hotelphoto-fallback{display:flex;align-items:center;justify-content:center;text-align:center;width:calc(100% + 30px);height:190px;margin:-15px -15px 13px;background:linear-gradient(135deg,#dce8df,#edf1e9);color:#365548;font-size:12px;font-weight:700;border-radius:15px 15px 0 0}.availability{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}.availability-item{border:1px solid #e3eae4;border-radius:9px;padding:9px;background:#fbfcfa;font-size:10px;color:#62736a}.availability-item b{display:block;color:#304c40;font-size:11px;margin-bottom:5px}.availability-item strong{display:inline-block;font-size:11px;border-radius:6px;padding:4px 7px}.availability-item .yes{background:#e8f4eb;color:#216b41}.availability-item .no{background:#fbeceb;color:#9a4037}.package-list{font-size:10px;line-height:1.55;color:#596c62;margin:10px 0}.package-list b{color:#344e42}.provider-link{font-size:10px;color:#2d5042;text-decoration:underline;text-underline-offset:2px}.availability-note{font-size:9px;color:#748179;margin-top:8px;line-height:1.45}@media(max-width:390px){.availability{grid-template-columns:1fr}}.provider-unlinked{font-size:10px;color:#596c62}.provider-sep{color:#aab5ad;padding:0 2px}.package-list{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.package-list b{flex-basis:100%}.package-list .provider-link{font-weight:650}</style></head><body>
+.hotel-photo{display:block;width:calc(100% + 30px);height:190px;object-fit:cover;margin:-15px -15px 13px;border-radius:15px 15px 0 0;background:#e8eee8}.hotelphoto-fallback{display:flex;align-items:center;justify-content:center;text-align:center;width:calc(100% + 30px);height:190px;margin:-15px -15px 13px;background:linear-gradient(135deg,#dce8df,#edf1e9);color:#365548;font-size:12px;font-weight:700;border-radius:15px 15px 0 0}.availability{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}.availability-item{border:1px solid #e3eae4;border-radius:9px;padding:9px;background:#fbfcfa;font-size:10px;color:#62736a}.availability-item b{display:block;color:#304c40;font-size:11px;margin-bottom:5px}.availability-item strong{display:inline-block;font-size:11px;border-radius:6px;padding:4px 7px}.availability-item .yes{background:#e8f4eb;color:#216b41}.availability-item .no{background:#fbeceb;color:#9a4037}.package-list{font-size:10px;line-height:1.55;color:#596c62;margin:10px 0}.package-list b{color:#344e42}.provider-link{font-size:10px;color:#2d5042;text-decoration:underline;text-underline-offset:2px}.availability-note{font-size:9px;color:#748179;margin-top:8px;line-height:1.45}@media(max-width:390px){.availability{grid-template-columns:1fr}}.provider-unlinked{font-size:10px;color:#596c62}.provider-sep{color:#aab5ad;padding:0 2px}.package-list{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.package-list b{flex-basis:100%}.package-list .provider-link{font-weight:650}.pricebox .budget-state{display:inline!important;font-size:10px;padding:2px 5px;border-radius:4px}.price-quote-links{margin-top:7px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.price-quote-links a{font-size:10px;color:#245b4a;font-weight:700;text-decoration:underline;text-underline-offset:2px}</style></head><body>
 <header class="top"><div class="brand">Mallorca <em>Hotelgids</em></div><a href="./">Terug naar vakantiedossier</a></header>
-<main class="wrap"><section class="hero"><div class="eyebrow">EILANDBREDE HOTELINVENTARISATIE · GEEN REISDATA</div><h1>Familiehotels op Mallorca vergelijken</h1><p>Een brede inventarisatie van hotels die geheel of gedeeltelijk aansluiten op de familie- en kinderwensen. Niet alleen resorts met een groot waterpark: ook hotels met een kinderbad, splashzone, waterspeeltuin, glijbanen, kinderclub of animatie blijven zichtbaar. De kenmerken zijn afzonderlijk geregistreerd, zodat een kinderbad niet automatisch als waterpark telt.</p><div class="stats"><span id="total">Hotels in catalogus laden…</span><span>Geen vertrekdatum of pakketprijsfilter</span><span>Ook gedeeltelijke matches opgenomen</span><span>Onbekend ≠ nee</span></div><div class="notice"><b>Aanbodcontrole: 15 december 2026.</b> Per hotel zie je apart of het in de huidige Vakantievergelijker staat, of er een Nederlandse Sunweb-pakketreis is gevonden en bij welke andere Nederlandse pakketreisaanbieders het hotel wordt vermeld. “Nee” bij Sunweb betekent: bij deze controle geen Nederlandse Sunweb-productpagina/pakketvermelding gevonden. Aanbod en beschikbaarheid kunnen wijzigen. Alleen Nederlandse pakketreizen staan bij de aanbieders; hotelketens en vergelijkings-/reviewsites zijn weggelaten.</div></section>
-<section class="map-panel"><div class="map-head"><div><h2>Hotels op de kaart</h2><p>Locatie per hotelregio; klik op een stip voor de hotelkaart.</p></div><a class="map-full" href="mallorca-map.html" target="_blank" rel="noopener">Open volledige kaart ↗</a></div><div class="legend"><span><i class="dot budget"></i> Budget · &lt; €150</span><span><i class="dot mid"></i> Midden · €150–€220</span><span><i class="dot upper"></i> Midden-hoog · €220–€320</span><span><i class="dot luxury"></i> Luxe · vanaf €320</span></div><div id="hotel-map"></div><small class="map-note">Stipkleur op basis van het midden van de indicatieve prijsband per kamer per nacht. Posities zijn regiolocaties, niet noodzakelijk de exacte hotelingang.</small></section><section class="filters"><div class="row"><input id="q" type="search" placeholder="Zoek hotel, plaats, aanbieder of faciliteit…"><select id="sort"><option value="name">Hotelnaam A–Z</option><option value="match">Meeste bevestigde kinderfaciliteiten</option><option value="area">Plaats/regio</option><option value="price-low">Laagste richtprijs eerst</option><option value="price-high">Hoogste richtprijs eerst</option></select><select id="provider"><option value="all">Alle Nederlandse pakketaanbieders</option></select></div><div class="checks"><label><input id="pool" type="checkbox"> Kinderzwembad</label><label><input id="splash" type="checkbox"> Waterpark / splash / glijbanen</label><label><input id="animation" type="checkbox"> Animatie</label><label><input id="club" type="checkbox"> Kidsclub</label><label><input id="confirmed" type="checkbox"> Alleen bevestigde kenmerken</label></div></section><div class="count" id="count"></div><section class="grid" id="grid"></section><div class="foot">Prijsindicaties: globale, indicatieve bandbreedtes per kamer per nacht voor 2 volwassenen in hoogseizoen; geen gecontroleerde live tarieven of familie-/suiteprijzen. Marktankers: Mallorca gemiddelde kamerprijzen augustus 2026 circa €234 voor 4 sterren en €576 voor 5 sterren; officiële hotelwebsites tonen daarnaast vanafprijzen die per datum en bezetting variëren. De indicaties zijn geen boekingsprijzen en vormen geen garantie voor gezinsbezetting of all-inclusive. Bronnen: Kids Vakantiegids – Mallorca familievakanties; Majorque.org – family hotels in Mallorca. Aanbieders zijn beperkt tot Nederlandse pakketreisvermeldingen die bij deze controle zijn meegenomen. De aanwezigheid van een hotel bij een aanbieder is geen bevestiging van beschikbaarheid op een specifieke vertrekdatum. Sunweb-status gecontroleerd op 15 december 2026.</div></main>
+<main class="wrap"><section class="hero"><div class="eyebrow">EILANDBREDE HOTELINVENTARISATIE · GEEN REISDATA</div><h1>Familiehotels op Mallorca vergelijken</h1><p>Een brede inventarisatie van hotels die geheel of gedeeltelijk aansluiten op de familie- en kinderwensen. Niet alleen resorts met een groot waterpark: ook hotels met een kinderbad, splashzone, waterspeeltuin, glijbanen, kinderclub of animatie blijven zichtbaar. De kenmerken zijn afzonderlijk geregistreerd, zodat een kinderbad niet automatisch als waterpark telt.</p><div class="stats"><span id="total">Hotels in catalogus laden…</span><span>Geen vertrekdatum of pakketprijsfilter</span><span>Ook gedeeltelijke matches opgenomen</span><span>Onbekend ≠ nee</span></div><div class="notice"><b>Reisprijsbasis: 20 augustus – 3 september 2027 (14 nachten).</b> Elke hotelkaart toont nu een totaalindicatie voor 6 reizigers: 4 volwassenen + kinderen van 5 en 9 jaar, verdeeld over 2 units (2 volwassenen + 2 kinderen en 2 volwassenen). Vertrek Eindhoven; halfpension of all-inclusive. Bronprijzen en modelramingen zijn afzonderlijk gelabeld. Geen prijs voor 2 personen wordt als groepsprijs getoond. Aanbodcontrole: 15 december 2026; prijzen kunnen wijzigen.</div></section>
+<section class="map-panel"><div class="map-head"><div><h2>Hotels op de kaart</h2><p>Locatie per hotelregio; klik op een stip voor de hotelkaart.</p></div><a class="map-full" href="mallorca-map.html" target="_blank" rel="noopener">Open volledige kaart ↗</a></div><div class="legend"><span><i class="dot budget"></i> Budget · &lt; €150</span><span><i class="dot mid"></i> Midden · €150–€220</span><span><i class="dot upper"></i> Midden-hoog · €220–€320</span><span><i class="dot luxury"></i> Luxe · vanaf €320</span></div><div id="hotel-map"></div><small class="map-note">Stipkleur op basis van het midden van de indicatieve prijsband per kamer per nacht. Posities zijn regiolocaties, niet noodzakelijk de exacte hotelingang.</small></section><section class="filters"><div class="row"><input id="q" type="search" placeholder="Zoek hotel, plaats, aanbieder of faciliteit…"><select id="sort"><option value="name">Hotelnaam A–Z</option><option value="match">Meeste bevestigde kinderfaciliteiten</option><option value="area">Plaats/regio</option><option value="price-low">Laagste richtprijs eerst</option><option value="price-high">Hoogste richtprijs eerst</option></select><select id="provider"><option value="all">Alle Nederlandse pakketaanbieders</option></select></div><div class="checks"><label><input id="pool" type="checkbox"> Kinderzwembad</label><label><input id="splash" type="checkbox"> Waterpark / splash / glijbanen</label><label><input id="animation" type="checkbox"> Animatie</label><label><input id="club" type="checkbox"> Kidsclub</label><label><input id="confirmed" type="checkbox"> Alleen bevestigde kenmerken</label></div></section><div class="count" id="count"></div><section class="grid" id="grid"></section><div class="foot">Prijsindicaties: globale, indicatieve bandbreedtes per kamer per nacht voor 2 volwassenen in hoogseizoen; geen gecontroleerde live tarieven of familie-/suiteprijzen. Marktankers: Mallorca gemiddelde kamerprijzen augustus 2026 circa €234 voor 4 sterren en €576 voor 5 sterren; officiële hotelwebsites tonen daarnaast vanafprijzen die per datum en bezetting variëren. De getoonde totaalramingen gelden voor zes reizigers, twee units, 14 nachten, vertrek Eindhoven en halfpension of all-inclusive. Bij enkele hotels zijn twee afzonderlijke pakketprijzen voor exact 20 aug–3 sep 2027 samengevoegd (één aanbod voor 2 volwassenen + 2 kinderen en één voor 2 volwassenen); dit is geen bevestigde groepsboeking. Waar alleen een 2-persoonsprijs is gevonden, is die omgerekend met een factor 2,25–2,70. Zonder hotelofferte is het bestaande hoogseizoens-prijsband per kamer als marktmodel omgerekend naar de groepsreis. Kompare-prijsregels waren bij controle 15 december 2026 tussen circa 2 en 25 dagen oud en kunnen gewijzigd zijn. Ruimbagage, stoelkeuze, transfers, toeristenbelasting en eventuele kamertoeslagen zijn alleen inbegrepen als de aanbieder dat expliciet vermeldt. Prijzen zijn daarom vergelijkingstotalen, geen gegarandeerde boekingsprijzen.</div></main>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const SRC_K='https://www.kidsvakantiegids.nl/kindervakantie/spanje/mallorca?vacationtype%5B%5D=hotel-resort';
@@ -56,6 +56,438 @@ const H=[
 {n:"BLUESEA Gran Playa",p:"Sa Coma",pool:"Ja",water:"Waterpark niet bevestigd",splash:"Onbekend",anim:"Onbekend",club:"Onbekend",providers:["TUI","Royal Mallorca","De Vakantiediscounter","Reisknaller","Zoover","DutchFlyGuys","Tjingo","Lavida Travel"],d:"All-inclusive familiehotel dicht bij Sa Coma strand; kinderbad/club nader controleren.",s:"M"}
 ];
 const PRICE_GUIDE={"Zafiro Bahía":"€220–€360","Grupotel Mallorca Mar":"€190–€310","Zafiro Tropic":"€200–€330","Zafiro Mallorca":"€180–€290","Hotel Cala Mandia / Insotel Cala Mandía Resort & Spa":"€260–€430","Zafiro Ca'n Picafort":"€190–€310","Zafiro Palmanova":"€190–€320","Hotel Condesa":"€210–€350","HYB Eurocalas / Aparthotel Club Eurocalas":"€150–€250","Protur Safari Park":"€190–€310","Aparthotel Viva Sunrise":"€170–€280","Vell Mari Resort Hotel & Spa":"€180–€300","Zafiro Cala Mesquida":"€210–€350","Zafiro Palace Alcudia":"€400–€650","Zafiro Palace Palmanova":"€350–€580","Grupotel Gran Vista & Spa":"€170–€280","Beach Club Font de Sa Cala":"€190–€320","Ferrera Blanca":"€180–€300","Iberostar Waves Alcudia Park":"€220–€360","BQ Alcudia Sun Village":"€150–€250","Marins Playa":"€160–€270","Iberostar Waves Cristina":"€170–€280","Hotel Palia Maria Eugenia":"€160–€270","ROBINSON Club Cala Serena":"€260–€430","Hotel Calimera Fido Gardens":"€160–€270","Iberostar Club Cala Barca":"€220–€370","Aparthotel Iberostar Ciudad Blanca":"€180–€300","SPLASHWORLD Globales Bouganvilla":"€180–€300","FERGUS Club Europa":"€180–€300","Inturotel Cala Azul Park":"€190–€320","Iberostar Playa de Muro":"€260–€420","RIU Bonanza Park":"€190–€320","Blau Punta Reina Family Resort":"€180–€300","Protur Vista Badia":"€170–€280","FERGUS Club Mallorca Waterpark":"€170–€290","PortBlue Club Pollentia Resort & Spa":"€190–€320","Iberostar Selection Albufera Park":"€300–€480","Globales Condes de Alcudia":"€140–€230","VIVA Blue & Spa":"€200–€330","Alua Calas de Mallorca Resort":"€160–€270","Sol Katmandu Park & Resort":"€180–€300","BLUESEA Gran Playa":"€130–€220"};
+
+const PRICE_ESTIMATES={
+  "Zafiro Bahía": {
+    "low": 13784,
+    "high": 13784,
+    "mode": "Twee bronprijzen bij dezelfde aanbieder",
+    "detail": "2+2: Alltours €8088 + 2 volwassenen: Alltours €5696",
+    "checked": "Prijscontrole circa 21 dagen geleden",
+    "plan": "Halfpension",
+    "familyUrl": "https://api.kompare.io/r/charter_2cy488mu4pd78?partner=kompare&vid=mcp_88fc2f92e556a87ca5ae4cc4237e3218&sid=cmxoizs6kasbl01ntc80lhzmr&utm_source=mcp",
+    "doubleUrl": "https://api.kompare.io/r/charter_1r5fv85d2ylnq?partner=kompare&vid=mcp_29822d1b5bdbf3ff698e9362b989e123&sid=cmxoiy12nas1301nt7auoz4yg&utm_source=mcp"
+  },
+  "Grupotel Mallorca Mar": {
+    "low": 8500,
+    "high": 15900,
+    "mode": "Marktmodel · geen directe hotelofferte gevonden",
+    "detail": "Omgerekend vanuit bestaande hoogseizoens-prijsband per kamer; twee units, vluchten en verzorging geraamd met factor 45–51.",
+    "checked": "Geen specifieke pakketprijs voor dit hotel gevonden",
+    "plan": "Halfpension of all-inclusive geraamd",
+    "familyUrl": null,
+    "doubleUrl": null
+  },
+  "Zafiro Tropic": {
+    "low": 9000,
+    "high": 16900,
+    "mode": "Marktmodel · geen directe hotelofferte gevonden",
+    "detail": "Omgerekend vanuit bestaande hoogseizoens-prijsband per kamer; twee units, vluchten en verzorging geraamd met factor 45–51.",
+    "checked": "Geen specifieke pakketprijs voor dit hotel gevonden",
+    "plan": "Halfpension of all-inclusive geraamd",
+    "familyUrl": null,
+    "doubleUrl": null
+  },
+  "Zafiro Mallorca": {
+    "low": 8100,
+    "high": 14800,
+    "mode": "Marktmodel · geen directe hotelofferte gevonden",
+    "detail": "Omgerekend vanuit bestaande hoogseizoens-prijsband per kamer; twee units, vluchten en verzorging geraamd met factor 45–51.",
+    "checked": "Geen specifieke pakketprijs voor dit hotel gevonden",
+    "plan": "Halfpension of all-inclusive geraamd",
+    "familyUrl": null,
+    "doubleUrl": null
+  },
+  "Hotel Cala Mandia / Insotel Cala Mandía Resort & Spa": {
+    "low": 11700,
+    "high": 22000,
+    "mode": "Marktmodel · geen directe hotelofferte gevonden",
+    "detail": "Omgerekend vanuit bestaande hoogseizoens-prijsband per kamer; twee units, vluchten en verzorging geraamd met factor 45–51.",
+    "checked": "Geen specifieke pakketprijs voor dit hotel gevonden",
+    "plan": "Halfpension of all-inclusive geraamd",
+    "familyUrl": null,
+    "doubleUrl": null
+  },
+  "Zafiro Ca'n Picafort": {
+    "low": 14481,
+    "high": 14481,
+    "mode": "Twee bronprijzen bij dezelfde aanbieder",
+    "detail": "2+2: Sunweb €8197 + 2 volwassenen: Sunweb €6284",
+    "checked": "Prijscontrole circa 26 dagen geleden",
+    "plan": "All-inclusive",
+    "familyUrl": "https://api.kompare.io/r/charter_3umuvqd915ijr?partner=kompare&vid=mcp_88fc2f92e556a87ca5ae4cc4237e3218&sid=cmxoizs6kasbl01ntc80lhzmr&utm_source=mcp",
+    "doubleUrl": "https://api.kompare.io/r/charter_1xt2hxnjqlo2h?partner=kompare&vid=mcp_29822d1b5bdbf3ff698e9362b989e123&sid=cmxoiy12nas1301nt7auoz4yg&utm_source=mcp"
+  },
+  "Zafiro Palmanova": {
+    "low": 8500,
+    "high": 16400,
+    "mode": "Marktmodel · geen directe hotelofferte gevonden",
+    "detail": "Omgerekend vanuit bestaande hoogseizoens-prijsband per kamer; twee units, vluchten en verzorging geraamd met factor 45–51.",
+    "checked": "Geen specifieke pakketprijs voor dit hotel gevonden",
+    "plan": "Halfpension of all-inclusive geraamd",
+    "familyUrl": null,
+    "doubleUrl": null
+  },
+  "Hotel Condesa": {
+    "low": 9400,
+    "high": 17900,
+    "mode": "Marktmodel · geen directe hotelofferte gevonden",
+    "detail": "Omgerekend vanuit bestaande hoogseizoens-prijsband per kamer; twee units, vluchten en verzorging geraamd met factor 45–51.",
+    "checked": "Geen specifieke pakketprijs voor dit hotel gevonden",
+    "plan": "Halfpension of all-inclusive geraamd",
+    "familyUrl": null,
+    "doubleUrl": null
+  },
+  "HYB Eurocalas / Aparthotel Club Eurocalas": {
+    "low": 9300,
+    "high": 10400,
+    "mode": "Combinatie van twee aanbieders",
+    "detail": "2+2: Alltours €6133 + 2 volwassenen: Sunweb €3750",
+    "checked": "Prijscontrole circa 26 dagen geleden",
+    "plan": "All-inclusive",
+    "familyUrl": "https://api.kompare.io/r/charter_10n0sedyov031?partner=kompare&vid=mcp_88fc2f92e556a87ca5ae4cc4237e3218&sid=cmxoizs6kasbl01ntc80lhzmr&utm_source=mcp",
+    "doubleUrl": "https://api.kompare.io/r/charter_2w7ikt9ip8d7l?partner=kompare&vid=mcp_88fc2f92e556a87ca5ae4cc4237e3218&sid=cmxoiy12nas1301nt7auoz4yg&utm_source=mcp"
+  },
+  "Protur Safari Park": {
+    "low": 8500,
+    "high": 15900,
+    "mode": "Marktmodel · geen directe hotelofferte gevonden",
+    "detail": "Omgerekend vanuit bestaande hoogseizoens-prijsband per kamer; twee units, vluchten en verzorging geraamd met factor 45–51.",
+    "checked": "Geen specifieke pakketprijs voor dit hotel gevonden",
+    "plan": "Halfpension of all-inclusive geraamd",
+    "familyUrl": null,
+    "doubleUrl": null
+  },
+  "Aparthotel Viva Sunrise": {
+    "low": 7600,
+    "high": 14300,
+    "mode": "Marktmodel · geen directe hotelofferte gevonden",
+    "detail": "Omgerekend vanuit bestaande hoogseizoens-prijsband per kamer; twee units, vluchten en verzorging geraamd met factor 45–51.",
+    "checked": "Geen specifieke pakketprijs voor dit hotel gevonden",
+    "plan": "Halfpension of all-inclusive geraamd",
+    "familyUrl": null,
+    "doubleUrl": null
+  },
+  "Vell Mari Resort Hotel & Spa": {
+    "low": 8100,
+    "high": 15300,
+    "mode": "Marktmodel · geen directe hotelofferte gevonden",
+    "detail": "Omgerekend vanuit bestaande hoogseizoens-prijsband per kamer; twee units, vluchten en verzorging geraamd met factor 45–51.",
+    "checked": "Geen specifieke pakketprijs voor dit hotel gevonden",
+    "plan": "Halfpension of all-inclusive geraamd",
+    "familyUrl": null,
+    "doubleUrl": null
+  },
+  "Zafiro Cala Mesquida": {
+    "low": 9400,
+    "high": 17900,
+    "mode": "Marktmodel · geen directe hotelofferte gevonden",
+    "detail": "Omgerekend vanuit bestaande hoogseizoens-prijsband per kamer; twee units, vluchten en verzorging geraamd met factor 45–51.",
+    "checked": "Geen specifieke pakketprijs voor dit hotel gevonden",
+    "plan": "Halfpension of all-inclusive geraamd",
+    "familyUrl": null,
+    "doubleUrl": null
+  },
+  "Zafiro Palace Alcudia": {
+    "low": 18000,
+    "high": 33200,
+    "mode": "Marktmodel · geen directe hotelofferte gevonden",
+    "detail": "Omgerekend vanuit bestaande hoogseizoens-prijsband per kamer; twee units, vluchten en verzorging geraamd met factor 45–51.",
+    "checked": "Geen specifieke pakketprijs voor dit hotel gevonden",
+    "plan": "Halfpension of all-inclusive geraamd",
+    "familyUrl": null,
+    "doubleUrl": null
+  },
+  "Zafiro Palace Palmanova": {
+    "low": 15700,
+    "high": 29600,
+    "mode": "Marktmodel · geen directe hotelofferte gevonden",
+    "detail": "Omgerekend vanuit bestaande hoogseizoens-prijsband per kamer; twee units, vluchten en verzorging geraamd met factor 45–51.",
+    "checked": "Geen specifieke pakketprijs voor dit hotel gevonden",
+    "plan": "Halfpension of all-inclusive geraamd",
+    "familyUrl": null,
+    "doubleUrl": null
+  },
+  "Grupotel Gran Vista & Spa": {
+    "low": 7600,
+    "high": 14300,
+    "mode": "Marktmodel · geen directe hotelofferte gevonden",
+    "detail": "Omgerekend vanuit bestaande hoogseizoens-prijsband per kamer; twee units, vluchten en verzorging geraamd met factor 45–51.",
+    "checked": "Geen specifieke pakketprijs voor dit hotel gevonden",
+    "plan": "Halfpension of all-inclusive geraamd",
+    "familyUrl": null,
+    "doubleUrl": null
+  },
+  "Beach Club Font de Sa Cala": {
+    "low": 12542,
+    "high": 12542,
+    "mode": "Twee bronprijzen bij dezelfde aanbieder",
+    "detail": "2+2: Suntip €7672 + 2 volwassenen: Suntip €4870 · aanbiederstitel: FERGUS Club Font de Sa Cala Beach",
+    "checked": "Prijscontrole circa 10 dagen geleden",
+    "plan": "All-inclusive",
+    "familyUrl": "https://api.kompare.io/r/charter_zb6t98yvbo1?partner=kompare&vid=mcp_88fc2f92e556a87ca5ae4cc4237e3218&sid=cmxoizs6kasbl01ntc80lhzmr&utm_source=mcp",
+    "doubleUrl": "https://api.kompare.io/r/charter_gbrr5d4ixtcd?partner=kompare&vid=mcp_29822d1b5bdbf3ff698e9362b989e123&sid=cmxoiy12nas1301nt7auoz4yg&utm_source=mcp"
+  },
+  "Ferrera Blanca": {
+    "low": 8100,
+    "high": 15300,
+    "mode": "Marktmodel · geen directe hotelofferte gevonden",
+    "detail": "Omgerekend vanuit bestaande hoogseizoens-prijsband per kamer; twee units, vluchten en verzorging geraamd met factor 45–51.",
+    "checked": "Geen specifieke pakketprijs voor dit hotel gevonden",
+    "plan": "Halfpension of all-inclusive geraamd",
+    "familyUrl": null,
+    "doubleUrl": null
+  },
+  "Iberostar Waves Alcudia Park": {
+    "low": 12700,
+    "high": 14200,
+    "mode": "Combinatie van twee aanbieders",
+    "detail": "2+2: Alltours €7570 + 2 volwassenen: Sunweb €5902",
+    "checked": "Prijscontrole circa 26 dagen geleden",
+    "plan": "Halfpension",
+    "familyUrl": "https://api.kompare.io/r/charter_rwqdoz2e8gs7?partner=kompare&vid=mcp_2d65b9dfa8169a5835796e4e971c6de7&sid=cmxoizs6kasbl01ntc80lhzmr&utm_source=mcp",
+    "doubleUrl": "https://api.kompare.io/r/charter_2pomvcqmk3tz2?partner=kompare&vid=mcp_29822d1b5bdbf3ff698e9362b989e123&sid=cmxoiy12nas1301nt7auoz4yg&utm_source=mcp"
+  },
+  "BQ Alcudia Sun Village": {
+    "low": 9000,
+    "high": 10900,
+    "mode": "Gevonden 2-persoons pakketprijs, omgerekend naar 6",
+    "detail": "Bronprijs 2 volwassenen: Corendon €4022. Groepsfactor 2,25–2,70 op basis van vergelijkbare kamercombinaties.",
+    "checked": "Bronprijs laatst gecontroleerd circa 2 dagen geleden",
+    "plan": "All-inclusive",
+    "familyUrl": null,
+    "doubleUrl": "https://api.kompare.io/r/charter_ickoy0rodlnw?partner=kompare&vid=mcp_88fc2f92e556a87ca5ae4cc4237e3218&sid=cmxoiy12nas1301nt7auoz4yg&utm_source=mcp"
+  },
+  "Marins Playa": {
+    "low": 7200,
+    "high": 13800,
+    "mode": "Marktmodel · geen directe hotelofferte gevonden",
+    "detail": "Omgerekend vanuit bestaande hoogseizoens-prijsband per kamer; twee units, vluchten en verzorging geraamd met factor 45–51.",
+    "checked": "Geen specifieke pakketprijs voor dit hotel gevonden",
+    "plan": "Halfpension of all-inclusive geraamd",
+    "familyUrl": null,
+    "doubleUrl": null
+  },
+  "Iberostar Waves Cristina": {
+    "low": 7600,
+    "high": 14300,
+    "mode": "Marktmodel · geen directe hotelofferte gevonden",
+    "detail": "Omgerekend vanuit bestaande hoogseizoens-prijsband per kamer; twee units, vluchten en verzorging geraamd met factor 45–51.",
+    "checked": "Geen specifieke pakketprijs voor dit hotel gevonden",
+    "plan": "Halfpension of all-inclusive geraamd",
+    "familyUrl": null,
+    "doubleUrl": null
+  },
+  "Hotel Palia Maria Eugenia": {
+    "low": 7200,
+    "high": 13800,
+    "mode": "Marktmodel · geen directe hotelofferte gevonden",
+    "detail": "Omgerekend vanuit bestaande hoogseizoens-prijsband per kamer; twee units, vluchten en verzorging geraamd met factor 45–51.",
+    "checked": "Geen specifieke pakketprijs voor dit hotel gevonden",
+    "plan": "Halfpension of all-inclusive geraamd",
+    "familyUrl": null,
+    "doubleUrl": null
+  },
+  "ROBINSON Club Cala Serena": {
+    "low": 11700,
+    "high": 22000,
+    "mode": "Marktmodel · geen directe hotelofferte gevonden",
+    "detail": "Omgerekend vanuit bestaande hoogseizoens-prijsband per kamer; twee units, vluchten en verzorging geraamd met factor 45–51.",
+    "checked": "Geen specifieke pakketprijs voor dit hotel gevonden",
+    "plan": "Halfpension of all-inclusive geraamd",
+    "familyUrl": null,
+    "doubleUrl": null
+  },
+  "Hotel Calimera Fido Gardens": {
+    "low": 6800,
+    "high": 8200,
+    "mode": "Gevonden 2-persoons pakketprijs, omgerekend naar 6",
+    "detail": "Bronprijs 2 volwassenen: Corendon €3032. Groepsfactor 2,25–2,70 op basis van vergelijkbare kamercombinaties.",
+    "checked": "Bronprijs laatst gecontroleerd circa 2 dagen geleden",
+    "plan": "Halfpension",
+    "familyUrl": null,
+    "doubleUrl": "https://api.kompare.io/r/charter_bypcqv9a7s8k?partner=kompare&vid=mcp_88fc2f92e556a87ca5ae4cc4237e3218&sid=cmxoiy12nas1301nt7auoz4yg&utm_source=mcp"
+  },
+  "Iberostar Club Cala Barca": {
+    "low": 11500,
+    "high": 12800,
+    "mode": "Combinatie van twee aanbieders",
+    "detail": "2+2: Alltours €6840 + 2 volwassenen: Sunweb €5280",
+    "checked": "Prijscontrole circa 26 dagen geleden",
+    "plan": "All-inclusive",
+    "familyUrl": "https://api.kompare.io/r/charter_294sw71ooargy?partner=kompare&vid=mcp_88fc2f92e556a87ca5ae4cc4237e3218&sid=cmxoizs6kasbl01ntc80lhzmr&utm_source=mcp",
+    "doubleUrl": "https://api.kompare.io/r/charter_1mcxcvd17ksaj?partner=kompare&vid=mcp_29822d1b5bdbf3ff698e9362b989e123&sid=cmxoiy12nas1301nt7auoz4yg&utm_source=mcp"
+  },
+  "Aparthotel Iberostar Ciudad Blanca": {
+    "low": 10600,
+    "high": 11900,
+    "mode": "Combinatie van twee aanbieders",
+    "detail": "2+2: Alltours €6400 + 2 volwassenen: Sunweb €4854",
+    "checked": "Prijscontrole circa 26 dagen geleden",
+    "plan": "Halfpension",
+    "familyUrl": "https://api.kompare.io/r/charter_1jew8az7tyvf2?partner=kompare&vid=mcp_88fc2f92e556a87ca5ae4cc4237e3218&sid=cmxoizs6kasbl01ntc80lhzmr&utm_source=mcp",
+    "doubleUrl": "https://api.kompare.io/r/charter_1bqqyg0796nvl?partner=kompare&vid=mcp_29822d1b5bdbf3ff698e9362b989e123&sid=cmxoiy12nas1301nt7auoz4yg&utm_source=mcp"
+  },
+  "SPLASHWORLD Globales Bouganvilla": {
+    "low": 8100,
+    "high": 15300,
+    "mode": "Marktmodel · geen directe hotelofferte gevonden",
+    "detail": "Omgerekend vanuit bestaande hoogseizoens-prijsband per kamer; twee units, vluchten en verzorging geraamd met factor 45–51.",
+    "checked": "Geen specifieke pakketprijs voor dit hotel gevonden",
+    "plan": "Halfpension of all-inclusive geraamd",
+    "familyUrl": null,
+    "doubleUrl": null
+  },
+  "FERGUS Club Europa": {
+    "low": 6800,
+    "high": 8200,
+    "mode": "Gevonden 2-persoons pakketprijs, omgerekend naar 6",
+    "detail": "Bronprijs 2 volwassenen: Corendon €3030. Groepsfactor 2,25–2,70 op basis van vergelijkbare kamercombinaties.",
+    "checked": "Bronprijs laatst gecontroleerd circa 2 dagen geleden",
+    "plan": "All-inclusive",
+    "familyUrl": null,
+    "doubleUrl": "https://api.kompare.io/r/charter_1qzidzqiyhafh?partner=kompare&vid=mcp_88fc2f92e556a87ca5ae4cc4237e3218&sid=cmxoiy12nas1301nt7auoz4yg&utm_source=mcp"
+  },
+  "Inturotel Cala Azul Park": {
+    "low": 8500,
+    "high": 16400,
+    "mode": "Marktmodel · geen directe hotelofferte gevonden",
+    "detail": "Omgerekend vanuit bestaande hoogseizoens-prijsband per kamer; twee units, vluchten en verzorging geraamd met factor 45–51.",
+    "checked": "Geen specifieke pakketprijs voor dit hotel gevonden",
+    "plan": "Halfpension of all-inclusive geraamd",
+    "familyUrl": null,
+    "doubleUrl": null
+  },
+  "Iberostar Playa de Muro": {
+    "low": 15800,
+    "high": 17600,
+    "mode": "Combinatie van twee aanbieders",
+    "detail": "2+2: Sunweb €11216 + 2 volwassenen: Alfa Reizen €5482.5",
+    "checked": "Prijscontrole circa 26 dagen geleden",
+    "plan": "Halfpension",
+    "familyUrl": "https://api.kompare.io/r/charter_ahjvoj6fyk1m?partner=kompare&vid=mcp_88fc2f92e556a87ca5ae4cc4237e3218&sid=cmxoizs6kasbl01ntc80lhzmr&utm_source=mcp",
+    "doubleUrl": "https://api.kompare.io/r/charter_xc6w5ydm1t06?partner=kompare&vid=mcp_29822d1b5bdbf3ff698e9362b989e123&sid=cmxoiy12nas1301nt7auoz4yg&utm_source=mcp"
+  },
+  "RIU Bonanza Park": {
+    "low": 8500,
+    "high": 16400,
+    "mode": "Marktmodel · geen directe hotelofferte gevonden",
+    "detail": "Omgerekend vanuit bestaande hoogseizoens-prijsband per kamer; twee units, vluchten en verzorging geraamd met factor 45–51.",
+    "checked": "Geen specifieke pakketprijs voor dit hotel gevonden",
+    "plan": "Halfpension of all-inclusive geraamd",
+    "familyUrl": null,
+    "doubleUrl": null
+  },
+  "Blau Punta Reina Family Resort": {
+    "low": 8600,
+    "high": 10500,
+    "mode": "Gevonden 2-persoons pakketprijs, omgerekend naar 6",
+    "detail": "Bronprijs 2 volwassenen: Corendon €3854. Groepsfactor 2,25–2,70 op basis van vergelijkbare kamercombinaties.",
+    "checked": "Bronprijs laatst gecontroleerd circa 2 dagen geleden",
+    "plan": "Halfpension",
+    "familyUrl": null,
+    "doubleUrl": "https://api.kompare.io/r/charter_335kzom57gac3?partner=kompare&vid=mcp_88fc2f92e556a87ca5ae4cc4237e3218&sid=cmxoiy12nas1301nt7auoz4yg&utm_source=mcp"
+  },
+  "Protur Vista Badia": {
+    "low": 10400,
+    "high": 12600,
+    "mode": "Gevonden 2-persoons pakketprijs, omgerekend naar 6",
+    "detail": "Bronprijs 2 volwassenen: Alfa Reizen €4649.94. Groepsfactor 2,25–2,70 op basis van vergelijkbare kamercombinaties.",
+    "checked": "Bronprijs laatst gecontroleerd circa 13 dagen geleden",
+    "plan": "Halfpension",
+    "familyUrl": null,
+    "doubleUrl": "https://api.kompare.io/r/charter_11kdepfq8fmpc?partner=kompare&vid=mcp_29822d1b5bdbf3ff698e9362b989e123&sid=cmxoiy12nas1301nt7auoz4yg&utm_source=mcp"
+  },
+  "FERGUS Club Mallorca Waterpark": {
+    "low": 9000,
+    "high": 10900,
+    "mode": "Gevonden 2-persoons pakketprijs, omgerekend naar 6",
+    "detail": "Bronprijs 2 volwassenen: Corendon €4014. Groepsfactor 2,25–2,70 op basis van vergelijkbare kamercombinaties.",
+    "checked": "Bronprijs laatst gecontroleerd circa 2 dagen geleden",
+    "plan": "All-inclusive",
+    "familyUrl": null,
+    "doubleUrl": "https://api.kompare.io/r/charter_194l832m75rw5?partner=kompare&vid=mcp_88fc2f92e556a87ca5ae4cc4237e3218&sid=cmxoiy12nas1301nt7auoz4yg&utm_source=mcp"
+  },
+  "PortBlue Club Pollentia Resort & Spa": {
+    "low": 8500,
+    "high": 16400,
+    "mode": "Marktmodel · geen directe hotelofferte gevonden",
+    "detail": "Omgerekend vanuit bestaande hoogseizoens-prijsband per kamer; twee units, vluchten en verzorging geraamd met factor 45–51.",
+    "checked": "Geen specifieke pakketprijs voor dit hotel gevonden",
+    "plan": "Halfpension of all-inclusive geraamd",
+    "familyUrl": null,
+    "doubleUrl": null
+  },
+  "Iberostar Selection Albufera Park": {
+    "low": 17700,
+    "high": 19700,
+    "mode": "Combinatie van twee aanbieders",
+    "detail": "2+2: Alltours €10400 + 2 volwassenen: Sunweb €8290",
+    "checked": "Prijscontrole circa 26 dagen geleden",
+    "plan": "All-inclusive",
+    "familyUrl": "https://api.kompare.io/r/charter_1k2lks78qt2s2?partner=kompare&vid=mcp_2d65b9dfa8169a5835796e4e971c6de7&sid=cmxoizs6kasbl01ntc80lhzmr&utm_source=mcp",
+    "doubleUrl": "https://api.kompare.io/r/charter_2frtcd2nunbe5?partner=kompare&vid=mcp_29822d1b5bdbf3ff698e9362b989e123&sid=cmxoiy12nas1301nt7auoz4yg&utm_source=mcp"
+  },
+  "Globales Condes de Alcudia": {
+    "low": 9300,
+    "high": 11200,
+    "mode": "Gevonden 2-persoons pakketprijs, omgerekend naar 6",
+    "detail": "Bronprijs 2 volwassenen: Alltours €4142. Groepsfactor 2,25–2,70 op basis van vergelijkbare kamercombinaties.",
+    "checked": "Bronprijs laatst gecontroleerd circa 21 dagen geleden",
+    "plan": "All-inclusive",
+    "familyUrl": null,
+    "doubleUrl": "https://api.kompare.io/r/charter_224195bhuq4p7?partner=kompare&vid=mcp_88fc2f92e556a87ca5ae4cc4237e3218&sid=cmxoiy12nas1301nt7auoz4yg&utm_source=mcp"
+  },
+  "VIVA Blue & Spa": {
+    "low": 9000,
+    "high": 16900,
+    "mode": "Marktmodel · geen directe hotelofferte gevonden",
+    "detail": "Omgerekend vanuit bestaande hoogseizoens-prijsband per kamer; twee units, vluchten en verzorging geraamd met factor 45–51.",
+    "checked": "Geen specifieke pakketprijs voor dit hotel gevonden",
+    "plan": "Halfpension of all-inclusive geraamd",
+    "familyUrl": null,
+    "doubleUrl": null
+  },
+  "Alua Calas de Mallorca Resort": {
+    "low": 10380,
+    "high": 10380,
+    "mode": "Twee bronprijzen bij dezelfde aanbieder",
+    "detail": "2+2: Suntip €6296 + 2 volwassenen: Suntip €4084",
+    "checked": "Prijscontrole circa 11 dagen geleden",
+    "plan": "All-inclusive",
+    "familyUrl": "https://api.kompare.io/r/charter_dv6wmgxr2ta?partner=kompare&vid=mcp_88fc2f92e556a87ca5ae4cc4237e3218&sid=cmxoizs6kasbl01ntc80lhzmr&utm_source=mcp",
+    "doubleUrl": "https://api.kompare.io/r/charter_1bx399ib46v8j?partner=kompare&vid=mcp_88fc2f92e556a87ca5ae4cc4237e3218&sid=cmxoiy12nas1301nt7auoz4yg&utm_source=mcp"
+  },
+  "Sol Katmandu Park & Resort": {
+    "low": 8100,
+    "high": 15300,
+    "mode": "Marktmodel · geen directe hotelofferte gevonden",
+    "detail": "Omgerekend vanuit bestaande hoogseizoens-prijsband per kamer; twee units, vluchten en verzorging geraamd met factor 45–51.",
+    "checked": "Geen specifieke pakketprijs voor dit hotel gevonden",
+    "plan": "Halfpension of all-inclusive geraamd",
+    "familyUrl": null,
+    "doubleUrl": null
+  },
+  "BLUESEA Gran Playa": {
+    "low": 5800,
+    "high": 11300,
+    "mode": "Marktmodel · geen directe hotelofferte gevonden",
+    "detail": "Omgerekend vanuit bestaande hoogseizoens-prijsband per kamer; twee units, vluchten en verzorging geraamd met factor 45–51.",
+    "checked": "Geen specifieke pakketprijs voor dit hotel gevonden",
+    "plan": "Halfpension of all-inclusive geraamd",
+    "familyUrl": null,
+    "doubleUrl": null
+  }
+};
+function estimateText(h){
+ const e=PRICE_ESTIMATES[h.n];
+ const money=n=>new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
+ const lo=Math.round(e.low/6),hi=Math.round(e.high/6);
+ const budget=e.high<=8500?'Binnen budget':e.low>8500?'Boven budget':'Rond de budgetgrens';
+ const sum=e.low===e.high?money(e.low):money(e.low)+' – '+money(e.high);
+ const sourceLinks=(e.familyUrl?'<a target="_blank" rel="noopener" href="'+e.familyUrl+'">Offerte 2+2 ↗</a>':'')+(e.doubleUrl?(e.familyUrl?' · ':'')+'<a target="_blank" rel="noopener" href="'+e.doubleUrl+'">Offerte 2 volwassenen ↗</a>':'');
+ return '<div class="pricebox"><b>Geschatte totaalprijs voor 6: '+sum+'</b><span>15 dagen / 14 nachten · 4 volwassenen + kinderen 5 en 9 jaar · 2 units (2+2 en 2 volwassenen) · vertrek Eindhoven · '+e.plan+'.</span><span>Indicatie per persoon: '+money(lo)+(lo===hi?'':' – '+money(hi))+'. Budget € 8.500: <strong class="budget-state '+(budget==='Binnen budget'?'yes':budget==='Boven budget'?'no':'unknown')+'">'+budget+'</strong>.</span><span>'+e.mode+'. '+e.detail+' '+e.checked+'.</span>'+(sourceLinks?'<div class="price-quote-links">'+sourceLinks+'</div>':'')+'</div>';
+}
 const CITY={"Playa de Muro":[39.805,3.115],"Cala Bona":[39.615,3.385],"Port d'Alcúdia":[39.839,3.132],"Can Picafort":[39.765,3.151],"Cala Mandia":[39.518,3.334],"Cales de Mallorca":[39.468,3.275],"Sa Coma":[39.578,3.375],"Palmanova":[39.522,2.535],"Font de Sa Cala":[39.685,3.456],"Cala d'Or":[39.375,3.232],"Cala Serena / Cala d'Or":[39.365,3.235],"Playa de Palma":[39.516,2.744],"Calas de Mallorca":[39.468,3.275],"Portopetro":[39.363,3.205],"Peguera":[39.537,2.448],"Illetas / Palma":[39.536,2.593],"Pollença / Alcúdia":[39.879,3.015],"Magaluf":[39.511,2.535],"Can Picafort / Playa de Muro":[39.785,3.133],"Playa de Muro / Alcúdia":[39.805,3.115]};
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const midPrice=h=>{const a=(h.price||'').match(/\\d+/g);return a?(+a[0]+(+a[1]||+a[0]))/2:220};
@@ -274,7 +706,7 @@ function render(){
  if(sort==='name')a.sort((x,y)=>x.n.localeCompare(y.n,'nl'));
  if(sort==='match')a.sort((x,y)=>score(y)-score(x));
  if(sort==='area')a.sort((x,y)=>x.p.localeCompare(y.p,'nl'));
- if(sort==='price-low'||sort==='price-high'){const n=h=>Number((h.price||'').replace(/[^0-9]/g,'').slice(0,3))||9999;a.sort((x,y)=>sort==='price-low'?n(x)-n(y):n(y)-n(x));}
+ if(sort==='price-low'||sort==='price-high'){const n=h=>PRICE_ESTIMATES[h.n].low||999999;a.sort((x,y)=>sort==='price-low'?n(x)-n(y):n(y)-n(x));}
  document.getElementById('count').textContent=a.length+' van '+H.length+' hotels zichtbaar';
  document.getElementById('grid').innerHTML=a.map(h=>{
   const sellers=NL_PACKAGE_PROVIDERS[h.n]||[];
@@ -282,7 +714,8 @@ function render(){
   const sunweb=SUNWEB_HOTELS.has(h.n);
   const sunwebLabel=sunweb?(SUNWEB_URLS[h.n]?'<a class="provider-link" target="_blank" rel="noopener" href="'+SUNWEB_URLS[h.n]+'">Ja · Sunweb-pagina ↗</a>':'Ja · Sunweb-vermelding'):'Nee';
   const sellersLabel=providerLinks(h,sellers);
-  return '<article class="hotel" id="'+slug(h.n)+'">'+photoMarkup(h)+'<div class="place">'+h.p+'</div><h2>'+h.n+'</h2><div class="meta"><span class="pill">'+(h.s==='K'?'Kids Vakantiegids':'Majorque.org')+'</span><span class="pill">'+score(h)+'/4 kenmerken bevestigd</span></div><div class="availability"><div class="availability-item"><b>In Vakantievergelijker</b><strong class="'+(inCompare?'yes':'no')+'">'+(inCompare?'JA':'NEE')+'</strong></div><div class="availability-item"><b>Aangeboden op Sunweb</b><strong class="'+(sunweb?'yes':'no')+'">'+(sunweb?sunwebLabel:'NEE')+'</strong></div></div><div class="package-list"><b>Andere Nederlandse pakketreizen:</b> '+sellersLabel+'</div><div class="desc">'+h.d+'</div><div class="pricebox"><b>Indicatieve richtprijs: '+h.price+' per kamer / nacht</b><span>Hoogseizoen, 2 volwassenen; kamer- en verzorgingstype beïnvloeden de prijs.</span></div><div class="facility"><div class="f"><b>Kinderzwembad</b><span class="'+status(h.pool)+'">'+h.pool+'</span></div><div class="f"><b>Waterpark / splash / glijbanen</b><span class="'+status(h.splash)+'">'+h.splash+'</span><br>'+h.water+'</div><div class="f"><b>Animatie</b><span class="'+status(h.anim)+'">'+h.anim+'</span></div><div class="f"><b>Kidsclub</b><span class="'+status(h.club)+'">'+h.club+'</span></div></div><div class="availability-note">Aanbodcontrole: 15-12-2026. “Nee” bij Sunweb betekent dat geen Nederlandse pakketproductpagina is aangetroffen bij deze controle; dit is geen garantie over toekomstige beschikbaarheid.</div><div class="links"><a target="_blank" rel="noopener" href="'+(h.s==='K'?SRC_K:SRC_M)+'">Bron hotelkenmerken ↗</a></div></article>';
+  const priceMarkup=estimateText(h);
+  return '<article class="hotel" id="'+slug(h.n)+'">'+photoMarkup(h)+'<div class="place">'+h.p+'</div><h2>'+h.n+'</h2><div class="meta"><span class="pill">'+(h.s==='K'?'Kids Vakantiegids':'Majorque.org')+'</span><span class="pill">'+score(h)+'/4 kenmerken bevestigd</span></div><div class="availability"><div class="availability-item"><b>In Vakantievergelijker</b><strong class="'+(inCompare?'yes':'no')+'">'+(inCompare?'JA':'NEE')+'</strong></div><div class="availability-item"><b>Aangeboden op Sunweb</b><strong class="'+(sunweb?'yes':'no')+'">'+(sunweb?sunwebLabel:'NEE')+'</strong></div></div><div class="package-list"><b>Andere Nederlandse pakketreizen:</b> '+sellersLabel+'</div><div class="desc">'+h.d+'</div>'+priceMarkup+'<div class="facility"><div class="f"><b>Kinderzwembad</b><span class="'+status(h.pool)+'">'+h.pool+'</span></div><div class="f"><b>Waterpark / splash / glijbanen</b><span class="'+status(h.splash)+'">'+h.splash+'</span><br>'+h.water+'</div><div class="f"><b>Animatie</b><span class="'+status(h.anim)+'">'+h.anim+'</span></div><div class="f"><b>Kidsclub</b><span class="'+status(h.club)+'">'+h.club+'</span></div></div><div class="availability-note">Aanbodcontrole: 15-12-2026. “Nee” bij Sunweb betekent dat geen Nederlandse pakketproductpagina is aangetroffen bij deze controle; dit is geen garantie over toekomstige beschikbaarheid.</div><div class="links"><a target="_blank" rel="noopener" href="'+(h.s==='K'?SRC_K:SRC_M)+'">Bron hotelkenmerken ↗</a></div></article>';
  }).join('');
  bindHotelPhotos();
 }
